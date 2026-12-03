@@ -20,12 +20,15 @@ Verified `2026-08-28`: all three still apply cleanly to the workflow files on th
 From the repository root, with a token or SSH key that has `workflow` scope:
 
 ```bash
-git am ci-pending/*.patch && git push
+git am ci-pending/518f7df-*.patch ci-pending/c5d65fc-*.patch ci-pending/e005e94-*.patch
+git apply ci-pending/nightly-composite.patch && git commit -a -m "ci: nightly-heavy runs the composite-signature tests"
+git push
 ```
 
-Each patch touches `.github/workflows/` only. `git apply --check` passes on all three as of the
-date above; if that stops being true, the branch has moved and they need rebasing rather than
-forcing.
+The three files named by commit are `git am` mails; `nightly-composite.patch` is a plain diff (see
+the end of this file), so `git am ci-pending/*.patch` would stop at it. Each patch touches
+`.github/workflows/` only. `git apply --check` passes on all three as of the date above; if that
+stops being true, the branch has moved and they need rebasing rather than forcing.
 
 ## What each one fixes
 
@@ -72,14 +75,12 @@ The job-graph changes: gating publish on a test job, the diffgate PR path, the n
 path, and the telescope skip ordering. None of those can be expressed outside `.github/workflows/`,
 and no test can stand in for them.
 
-## `nightly-composite.patch`: a plain diff, parked by decision
+## `nightly-composite.patch`: a plain diff, parked for the same reason
 
 `nightly-heavy.yml` only. Adds `tests/test_handoff_composite.py` and `tests/test_composite_mldsa.py`
 to the fixed file list of the nightly job that installs the `signing` extra, and to the reproduce
 line it prints, so the composite-signature tests run where ML-DSA is installed and their skip text
 ("could not import ML-DSA") trips the job's missing-dependency guard. The three composite tests in
 `tests/test_handoff_protocol.py` already run there; this widens coverage to the two test files of
-the same feature. Unlike the three files above, it is a plain diff, not a `git am` mail, so
-`git am ci-pending/*.patch` would stop at it: land the three mails with `git am` by name, and this
-one with `git apply ci-pending/nightly-composite.patch`. `git apply --check` passed on this branch
-on 2026-12-03.
+the same feature. Unlike the three files above, it is a plain diff, not a `git am` mail; "Landing
+them" applies it with `git apply`. `git apply --check` passed on this branch on 2026-12-03.

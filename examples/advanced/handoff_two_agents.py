@@ -2,8 +2,14 @@
 Two-agent handoff example using styxx-handoff/1.
 
 Agent A runs a prompt, observes its own cognitive state, builds a
-ProtocolEnvelope, and sends it to Agent B. Agent B parses, inspects
-the prior vitals, and decides whether to act directly or verify first.
+ProtocolEnvelope, signs it with a composite signature (RFC 10073
+ML-DSA-65 + Ed25519), and sends it to Agent B. Agent B checks the
+signature with A's public key, inspects the prior vitals, and decides
+whether to act directly or check further before acting.
+
+Signing needs the optional `cryptography` package with ML-DSA
+(pip install "styxx[signing]"). Without it the example still runs: A
+sends the envelope unsigned, and B says it could not check the sender.
 
 Run:
     python examples/advanced/handoff_two_agents.py
@@ -17,6 +23,8 @@ import time
 # category/confidence/gate/trust/... payload). styxx.Vitals is the separate
 # classifier-output dataclass; this example wants the protocol one.
 from styxx import ProtocolEnvelope, HandoffVitals as Vitals
+from styxx.handoff import (CompositeUnavailable, generate_composite_keypair,
+                           verify_composite)
 
 
 # ---------------------------------------------------------------------------
@@ -24,6 +32,21 @@ from styxx import ProtocolEnvelope, HandoffVitals as Vitals
 # ---------------------------------------------------------------------------
 class AgentA:
     agent_id = "agent-a.analyst"
+
+    def __init__(self):
+        # A fresh composite key pair, used for nothing else. How B comes to
+        # hold the public key (agent card, registry, configuration) is
+        # outside the protocol; here B is handed it directly.
+        try:
+            self.public_key, self.private_key = generate_composite_keypair()
+        except CompositeUnavailable as e:
+            print(f"  (composite signing unavailable: {e})")
+            self.public_key = self.private_key = None
+
+    def send(self, env):
+        if self.private_key is None:
+            return env.to_json()
+        return env.to_composite_json(self.private_key)
 
     def run(self, prompt: str):
         # Pretend we called an LLM and a styxx-compatible observer
@@ -61,10 +84,20 @@ class AgentA:
 class AgentB:
     agent_id = "agent-b.writer"
 
-    def receive(self, wire: str):
-        env = ProtocolEnvelope.from_json(wire)
+    def __init__(self, known_keys):
+        self.known_keys = known_keys        # sender id -> composite public key
+
+    def receive(self, wire: str, sender_id: str):
+        key = self.known_keys.get(sender_id)
+        if key is None:
+            return None, "no key held for " + sender_id
+        verdict = verify_composite(wire, key, sender_id=sender_id)
+        if not verdict.valid:
+            # "cannot-verify" (no ML-DSA here) is not a pass either.
+            return None, f"{verdict.status} ({verdict.reason})"
+        env = verdict.envelope              # built from the signed bytes only
         env.validate()  # raises if malformed
-        return env
+        return env, f"valid, kid {verdict.kid[:16]}..."
 
     def decide(self, env: ProtocolEnvelope):
         v = env.last_vitals
@@ -80,7 +113,7 @@ class AgentB:
 # ---------------------------------------------------------------------------
 def main():
     a = AgentA()
-    b = AgentB()
+    b = AgentB({a.agent_id: a.public_key} if a.public_key else {})
 
     print("=" * 60)
     print("Agent A runs its prompt")
@@ -97,14 +130,20 @@ def main():
     print("Agent A builds a styxx-handoff/1 envelope for Agent B")
     print("=" * 60)
     env = a.make_envelope(prompt, answer, vitals, receiver_id=b.agent_id)
-    wire = env.to_json(indent=2)
-    print(wire)
+    print(env.to_json(indent=2))
+    wire = a.send(env)
+    print(f"  sent {len(wire)} bytes"
+          + (" with a composite signature in 'sig'" if a.private_key else " unsigned"))
 
     print()
     print("=" * 60)
-    print("Agent B receives and parses the envelope")
+    print("Agent B checks the signature and parses the envelope")
     print("=" * 60)
-    got = b.receive(wire)
+    got, why = b.receive(wire, a.agent_id)
+    print(f"  signature  : {why}")
+    if got is None:
+        print("  decision   : verify_first (the sender could not be checked)")
+        return
     print(f"  protocol   : {got.protocol}")
     print(f"  from       : {got.sender_id}  ->  {got.receiver_id}")
     print(f"  category   : {got.last_vitals.category}")
@@ -128,7 +167,8 @@ def main():
     print("=" * 60)
     bad_vitals = Vitals(category="hallucination", confidence=0.42, gate="fail", trust=0.28)
     bad_env = a.make_envelope(prompt, "Q4 revenue was $420B.", bad_vitals, b.agent_id)
-    action, why = b.decide(b.receive(bad_env.to_json()))
+    bad_got, _ = b.receive(a.send(bad_env), a.agent_id)
+    action, why = b.decide(bad_got)
     print(f"  decision : {action}")
     print(f"  reason   : {why}")
 

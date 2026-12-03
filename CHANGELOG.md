@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased] — handoff envelopes can carry an RFC 10073 composite signature (ML-DSA-65 with Ed25519), and the wheel ships a cryptographic bill of materials
+
+- **What changes.** A `styxx-handoff/1` envelope can carry an optional member, `sig`, holding an RFC 10073
+  `id-MLDSA65-Ed25519-SHA512` signature over the RFC 8785 form of the whole envelope, `signature` excepted.
+  `ProtocolEnvelope.to_composite_json()` makes it; `styxx.handoff.verify_composite()` checks the received text
+  against a public key the caller holds and returns `valid`, `invalid` or `cannot-verify`, never raising. It is
+  `valid` only when the ML-DSA-65 and the Ed25519 signatures both verify; where the installed `cryptography`
+  cannot run ML-DSA-65, found by running the RFC 10073 Appendix E vector, the answer is `cannot-verify`. Spec:
+  `docs/protocols/handoff-v1.md`, section 7.1. `examples/advanced/handoff_two_agents.py` now signs and checks
+  its envelope.
+- **What a workflow will notice.** Nothing unless it calls the new functions. `signature`, the bytes it covers,
+  `sign()`, `verify()`, `validate()`, `to_json()` and `from_json()` are unchanged, and six envelopes frozen from
+  8.0.3 verify byte for byte. Readers running 8.0.3 ignore `sig`. The `signing` extra still asks for
+  `cryptography>=41`; ML-DSA needs a build that has it (wheels from 48 on).
+- **Bill of materials.** `styxx/_data/cbom.cdx.json` (CycloneDX 1.7, 14 mechanisms) is written by
+  `scripts/cbom.py`; `tests/test_cbom.py` fails when the code uses a mechanism the script does not list, or
+  stops using one it lists, or when the file is stale. Human summary: `docs/security/post-quantum.md`.
+- **Not in this change.** Signing of seals, receipts, attestations or preregistrations; a key record format
+  and key distribution; other suites (ML-DSA-87, SLH-DSA); a command-line interface. No version bump.
+- **Tests.** `tests/test_handoff_legacy_vectors.py`, `tests/test_jcs_strict.py`, `tests/test_composite_mldsa.py`,
+  `tests/test_handoff_composite.py`, `tests/test_handoff_example.py`, `tests/test_cbom.py`, and three tests
+  added to `tests/test_handoff_protocol.py`, which the nightly job runs with the `signing` extra.
+
 ## [Unreleased] — declared versus recorded: an agent's end-of-task declaration against what a harness recorded, with no model measured yet
 
 `styxx.selfreport` (new) and `selfreport/` (new). A coding agent works in a sandbox repository and ends its

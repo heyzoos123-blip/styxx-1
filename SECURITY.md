@@ -85,6 +85,9 @@ Report the discrepancy immediately through
 - We will not silently change the cognometric scoring contract within
   a stable spec version. Any change to the wire format requires a new
   spec version under the [versioning policy](https://styxx.org/governance).
+  An optional member that a protocol's own rules let readers ignore, such
+  as `sig` in `styxx-handoff/1` envelopes, is an addition, not a change to
+  the wire format: envelopes without it read and verify as before.
 - We will not gate the open MIT protocol behind a token, an account,
   or a paywall.
 - We will not ship release artifacts produced from a contributor laptop

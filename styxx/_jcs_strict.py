@@ -7,7 +7,8 @@ requires of its input, plus two limits of this package:
 
 * UTF-8 text with no byte order mark;
 * no member name twice in one object (also when one spelling uses escapes);
-* no lone surrogate in a string or member name;
+* no lone surrogate and no Unicode noncharacter (U+FDD0 to U+FDEF, and the
+  last two code points of every plane) in a string or member name;
 * every number an IEEE 754 double; an integer written without a fraction or
   exponent lies within +-(2**53 - 1); no NaN or Infinity;
 * at most ``MAX_BYTES`` bytes of UTF-8 and at most ``MAX_DEPTH`` levels of
@@ -23,11 +24,15 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from typing import Any, Dict, List, Tuple
 
 MAX_BYTES = 1 << 20          # 1 MiB of UTF-8
 MAX_DEPTH = 64               # objects and arrays, the outermost counted as 1
 MAX_SAFE_INTEGER = (1 << 53) - 1
+#: Unicode noncharacters, which RFC 7493 section 2.1 excludes from names and strings.
+_NONCHARACTER = re.compile("[\ufdd0-\ufdef%s]" % "".join(
+    chr((plane << 16) | 0xFFFE) + chr((plane << 16) | 0xFFFF) for plane in range(17)))
 
 
 class Refused(ValueError):
@@ -68,16 +73,22 @@ def _constant(name: str) -> Any:
     raise Refused("wire-not-json", "%s is not JSON" % name)
 
 
+def _check_string(v: str) -> None:
+    try:
+        v.encode("utf-8")
+    except UnicodeEncodeError:
+        raise Refused("wire-not-i-json", "string with a lone surrogate") from None
+    if _NONCHARACTER.search(v):
+        raise Refused("wire-not-i-json", "string with a Unicode noncharacter")
+
+
 def _walk(value: Any) -> None:
-    """Depth limit and lone surrogates, without recursion."""
+    """Depth limit, lone surrogates and noncharacters, without recursion."""
     stack = [(value, 1)]
     while stack:
         v, depth = stack.pop()
         if isinstance(v, str):
-            try:
-                v.encode("utf-8")
-            except UnicodeEncodeError:
-                raise Refused("wire-not-i-json", "string with a lone surrogate") from None
+            _check_string(v)
         elif isinstance(v, (dict, list)):
             if depth > MAX_DEPTH:
                 raise Refused("wire-too-deep", "nesting deeper than %d" % MAX_DEPTH)
@@ -110,7 +121,7 @@ def loads(wire: Any) -> Any:
         text = wire
     else:
         raise Refused("wire-type", "expected the received JSON text, got %s" % type(wire).__name__)
-    if text.startswith("﻿"):
+    if text.startswith("\ufeff"):
         raise Refused("wire-not-json", "byte order mark")
     try:
         value = json.loads(text, object_pairs_hook=_pairs, parse_int=_int,
@@ -180,10 +191,7 @@ def canonical(value: Any) -> str:
         elif v is False:
             out.append("false")
         elif isinstance(v, str):
-            try:
-                v.encode("utf-8")
-            except UnicodeEncodeError:
-                raise Refused("wire-not-i-json", "string with a lone surrogate") from None
+            _check_string(v)
             out.append(json.dumps(v, ensure_ascii=False))
         elif isinstance(v, int):
             if abs(v) > MAX_SAFE_INTEGER:

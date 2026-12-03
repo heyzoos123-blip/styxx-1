@@ -21,12 +21,16 @@ def reason(wire):
     ('{"a":1,"a":2}', "wire-duplicate-name"),
     ('{"a":1,"\\u0061":2}', "wire-duplicate-name"),
     ('{"a":"\\ud800"}', "wire-not-i-json"),
+    ('{"a":"\\ufffe"}', "wire-not-i-json"),
+    ('{"\\ufdd0":1}', "wire-not-i-json"),
+    ('{"a":["\\udbff\\udfff"]}', "wire-not-i-json"),
+    ('{"a":"x\U0001FFFF"}', "wire-not-i-json"),
     ('{"a":9007199254740992}', "wire-not-i-json"),
     ('{"a":-9007199254740992}', "wire-not-i-json"),
     ('{"a":1e400}', "wire-not-i-json"),
     ('{"a":NaN}', "wire-not-json"),
     ('{"a":Infinity}', "wire-not-json"),
-    ("﻿{}", "wire-not-json"),
+    ("\ufeff{}", "wire-not-json"),
     ("{", "wire-not-json"),
     ("[" * 65 + "]" * 65, "wire-too-deep"),
     ("[" * 100000 + "]" * 100000, "wire-too-deep"),
@@ -38,6 +42,14 @@ def reason(wire):
 ])
 def test_refused(wire, why):
     assert reason(wire) == why
+
+
+def test_characters_next_to_the_noncharacters_are_accepted():
+    s = "\ufdcf\ufdf0\ufffd\U0001FFFD\U0010FFFD"
+    assert J.loads('{"a":"\\ufdcf\\ufdf0\\ufffd\\ud83f\\udffd\\udbff\\udffd"}') == {"a": s}
+    assert J.canonical({"a": s}) == '{"a":"' + s + '"}'
+    with pytest.raises(J.Refused):
+        J.canonical({"a": "\uffff"})
 
 
 def test_limits_are_inclusive():

@@ -187,9 +187,14 @@ the context string Label, and Ed25519 signs M'.
 
 **Input profile.** The envelope text is UTF-8 without a byte order mark, at
 most 1 MiB, nested at most 64 levels, and I-JSON (RFC 7493): no member name
-twice in one object, no lone surrogate, every number an IEEE 754 double, and
-every integer within ±(2^53 − 1). Text outside the profile is rejected, never
-repaired.
+twice in one object; no lone surrogate and no Unicode noncharacter (U+FDD0 to
+U+FDEF, and the last two code points of every plane) in a string or member
+name; every number an IEEE 754 double; and every number written without a
+fraction or exponent within ±(2^53 − 1). Text outside the profile is
+rejected, never repaired. The limits apply to the received text, not to M:
+RFC 8785 writes a whole number below 10^21 in full (`1e20` becomes 21
+digits), so M can be longer than the text and can hold digit strings outside
+±(2^53 − 1), each of which stands for the double it was written from.
 
 **Checking.** The receiver holds the sender's composite public key from
 outside the envelope. It accepts the signature only when the text meets the

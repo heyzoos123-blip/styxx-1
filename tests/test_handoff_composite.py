@@ -92,7 +92,8 @@ STRUCTURAL = [
     ("duplicate name via escape", lambda w: w.replace('"sender_id":"agent-a"', '"sender_id":"agent-a","sender\\u005fid":"x"'), "invalid/wire-duplicate-name"),
     ("integer 2**53+1", lambda w: w.replace('"task":"t"', '"task":9007199254740993'), "invalid/wire-not-i-json"),
     ("lone surrogate", lambda w: w.replace('"task":"t"', '"task":"\\udc00"'), "invalid/wire-not-i-json"),
-    ("byte order mark", lambda w: "﻿" + w, "invalid/wire-not-json"),
+    ("noncharacter", lambda w: w.replace('"task":"t"', '"task":"\\uffff"'), "invalid/wire-not-i-json"),
+    ("byte order mark", lambda w: "\ufeff" + w, "invalid/wire-not-json"),
     ("not JSON", lambda w: w[:-1], "invalid/wire-not-json"),
     ("an array", lambda w: "[" + w + "]", "invalid/wire-not-object"),
     ("too deep", lambda w: w.replace('"task":"t"', '"task":' + "[" * 70 + "]" * 70), "invalid/wire-too-deep"),
@@ -188,6 +189,8 @@ def test_signing_refuses_what_it_cannot_carry():
     need_mldsa()
     with pytest.raises(ValueError, match="wire-not-i-json"):
         ProtocolEnvelope(sender_id="a", task_context={"n": 2 ** 53}).to_composite_json(SK)
+    with pytest.raises(ValueError, match="wire-not-i-json"):
+        ProtocolEnvelope(sender_id="a", thought="\ufdd0").to_composite_json(SK)
     near_limit = ProtocolEnvelope(sender_id="a", task_context={"pad": "a" * (J.MAX_BYTES - 3000)})
     assert len(near_limit.to_json()) <= J.MAX_BYTES
     with pytest.raises(ValueError, match="wire-too-large"):

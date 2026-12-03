@@ -4,8 +4,9 @@ Two-agent handoff example using styxx-handoff/1.
 Agent A runs a prompt, observes its own cognitive state, builds a
 ProtocolEnvelope, signs it with a composite signature (RFC 10073
 ML-DSA-65 + Ed25519), and sends it to Agent B. Agent B checks the
-signature with A's public key, inspects the prior vitals, and decides
-whether to act directly or check further before acting.
+signature with A's public key, checks that the envelope is addressed to it,
+recent and not a replay, inspects the prior vitals, and decides whether to
+act directly or check further before acting.
 
 Signing needs the optional `cryptography` package with ML-DSA
 (pip install "styxx[signing]"). Without it the example still runs: A
@@ -83,9 +84,11 @@ class AgentA:
 # ---------------------------------------------------------------------------
 class AgentB:
     agent_id = "agent-b.writer"
+    max_age_s = 300.0                       # accepted clock difference, seconds
 
     def __init__(self, known_keys):
         self.known_keys = known_keys        # sender id -> composite public key
+        self.seen = set()                   # message digests already accepted
 
     def receive(self, wire: str, sender_id: str):
         key = self.known_keys.get(sender_id)
@@ -96,6 +99,16 @@ class AgentB:
             # "cannot-verify" (no ML-DSA here) is not a pass either.
             return None, f"{verdict.status} ({verdict.reason})"
         env = verdict.envelope              # built from the signed bytes only
+        # The signature covers receiver_id and timestamp but does not check
+        # them: comparing them with this agent's name and clock, and keeping
+        # a replay cache, is the receiver's job.
+        if env.receiver_id != self.agent_id:
+            return None, f"addressed to {env.receiver_id!r}, not to {self.agent_id}"
+        if abs(time.time() - env.timestamp) > self.max_age_s:
+            return None, "outside the accepted time window"
+        if verdict.message_digest in self.seen:
+            return None, "already received (replay)"
+        self.seen.add(verdict.message_digest)
         env.validate()  # raises if malformed
         return env, f"valid, kid {verdict.kid[:16]}..."
 

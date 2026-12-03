@@ -80,6 +80,7 @@ parse this JSON shape is conformant.
 | `thought` | string | optional | Sender's last emitted thought (for context) |
 | `trust` | number 0..1 | optional | Aggregate trust; defaults to `last_vitals.trust` |
 | `signature` | hex string | optional | Ed25519 over canonical JSON (see §7) |
+| `sig` | object | optional | Composite signature, ML-DSA-65 with Ed25519 (see §7.1) |
 
 ### 3.1 `last_vitals`
 
@@ -148,6 +149,68 @@ Unknown top-level keys MUST be ignored (forward-compat).
 Verification reverses this: drop `signature`, re-serialize canonically,
 Ed25519-verify. Key distribution is out of scope (agent cards,
 DNS-based attestation, etc.).
+
+### 7.1 Composite signature (`sig`, optional)
+
+An envelope may also carry `sig`: a composite signature as RFC 10073
+specifies for `id-MLDSA65-Ed25519-SHA512` (OID 1.3.6.1.5.5.7.6.48),
+ML-DSA-65 (FIPS 204) with Ed25519. It is independent of `signature`; an
+envelope may carry either, both or neither. A receiver that does not check
+`sig` ignores it, as it ignores any unknown member (§5).
+
+```json
+"sig": {
+  "suite": "id-MLDSA65-Ed25519-SHA512",
+  "kid": "<64 lowercase hex digits>",
+  "value": "<6746 lowercase hex digits>"
+}
+```
+
+- `suite`: exactly this string.
+- `kid`: the lowercase hex SHA-256 of the DER SubjectPublicKeyInfo of the
+  composite public key, which is the 21 bytes
+  `308207d1300a06082b06010505070630038207c100` followed by the 1984-byte
+  public key: the ML-DSA-65 public key (1952 bytes), then the Ed25519 public
+  key (32 bytes) (RFC 10073, sections 4.1 and 5).
+- `value`: the lowercase hex of the 3373-byte signature: the ML-DSA-65
+  signature (3309 bytes), then the Ed25519 signature (64 bytes) (RFC 10073,
+  section 4.3).
+
+**What is signed.** M is the UTF-8 encoding of the RFC 8785 (JCS) form of
+the envelope object as received, with the member `signature` removed if
+present and `sig` replaced by `{"kid": ..., "suite": ...}`. Every other
+member is covered, members this specification does not define included. The
+signature is Composite-ML-DSA.Sign(sk, M, ctx) of RFC 10073, section 3.2,
+with ctx the 19 ASCII bytes `styxx-handoff-sig/1`:
+M' = Prefix || Label || 0x13 || ctx || SHA-512(M); ML-DSA-65 signs M' with
+the context string Label, and Ed25519 signs M'.
+
+**Input profile.** The envelope text is UTF-8 without a byte order mark, at
+most 1 MiB, nested at most 64 levels, and I-JSON (RFC 7493): no member name
+twice in one object, no lone surrogate, every number an IEEE 754 double, and
+every integer within ±(2^53 − 1). Text outside the profile is rejected, never
+repaired.
+
+**Checking.** The receiver holds the sender's composite public key from
+outside the envelope. It accepts the signature only when the text meets the
+profile; `sig` has exactly the three members, each a string of the form
+above; `suite` is the suite of the key it holds; `kid` is that key's
+identifier; `protocol` is `styxx-handoff/1` or `styxx-handoff/1.*`;
+`sender_id` is the sender the key belongs to; and the ML-DSA-65 signature
+and the Ed25519 signature both verify over M'. A receiver that cannot run
+ML-DSA-65 reports that it cannot verify. It never accepts on the Ed25519
+signature alone.
+
+The signature does not cover `signature`. It does not establish freshness
+or rule out replay: `timestamp` and `receiver_id` are signed, and comparing
+them with the clock and the receiver's own name is the receiver's job. Key a
+replay cache on SHA-512(M), not on the signature value, because a second
+valid signature over the same M can be made (RFC 10073, section 9.2.2). A
+relay forwards the received text unchanged.
+
+Test vectors: RFC 10073 Appendix E for the algorithm, and
+`tests/fixtures/handoff_composite_v1.json` for envelopes (M, M' and the
+Ed25519 half are fixed; the ML-DSA-65 half is randomised).
 
 ## 8. Rejection Reasons
 

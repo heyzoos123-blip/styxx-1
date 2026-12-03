@@ -212,3 +212,8 @@ papers/real-convergence/reproduce.py -text
 # Declared versus recorded (styxx.selfreport): every task pins its seed, its prompt and the report contract by
 # sha256 over bytes, so a checkout that converts line endings must not touch them.
 selfreport/** -text
+
+# composite signature (2026-12-03): the bill of materials is compared byte for byte with what scripts/cbom.py writes
+# (tests/test_cbom.py), and the RFC 10073 test vector is sha256-pinned (tests/test_composite_mldsa.py)
+styxx/_data/cbom.cdx.json -text
+styxx/_data/rfc10073_mldsa65_ed25519.json -text

@@ -512,8 +512,9 @@ def composite_kid(public_key: bytes) -> str:
 
 
 def _check_members(obj: Dict[str, Any]) -> None:
-    """JSON types of the members a ProtocolEnvelope is built from. Unknown
-    members are left alone; the signature covers them."""
+    """JSON types of the members a ProtocolEnvelope is built from, apart
+    from ``signature``, which the composite signature neither covers nor
+    reads. Unknown members are left alone; the signature covers them."""
     def number(x: Any) -> bool:
         return isinstance(x, (int, float)) and not isinstance(x, bool)
 
@@ -527,13 +528,12 @@ def _check_members(obj: Dict[str, Any]) -> None:
         ("receiver_id", lambda x: x is None or isinstance(x, str)),
         ("thought", lambda x: x is None or isinstance(x, str)),
         ("trust", lambda x: x is None or number(x)),
-        ("signature", lambda x: x is None or isinstance(x, str)),
         ("task_context", lambda x: isinstance(x, dict)),
         ("last_vitals", lambda x: isinstance(x, dict)),
     )
     for name, ok in rules:
         if name not in obj or not ok(obj[name]):
-            if name in ("receiver_id", "thought", "trust", "signature") and name not in obj:
+            if name in ("receiver_id", "thought", "trust") and name not in obj:
                 continue
             raise _jcs_strict.Refused("envelope-malformed", "member %r is missing or has the wrong type" % name)
     vrules = (

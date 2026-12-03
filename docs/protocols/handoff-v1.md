@@ -201,17 +201,22 @@ outside the envelope. It accepts the signature only when the text meets the
 profile; `sig` has exactly the three members, each a string of the form
 above; `suite` is the suite of the key it holds; `kid` is that key's
 identifier; `protocol` is `styxx-handoff/1` or `styxx-handoff/1.*`;
-`sender_id` is the sender the key belongs to; and the ML-DSA-65 signature
-and the Ed25519 signature both verify over M'. A receiver that cannot run
-ML-DSA-65 reports that it cannot verify. It never accepts on the Ed25519
-signature alone.
+`timestamp`, `sender_id`, `last_vitals` and `task_context` are present;
+each member of §3 and §3.1 that is present, `signature` and `sig` apart, has
+the JSON type given there, or is `null` where that member allows it
+(`receiver_id`, `thought` and `trust`, and in `last_vitals` `coherence`,
+`forecast_risk` and `mood`); `sender_id` is not empty and is the sender the
+key belongs to; and the ML-DSA-65 signature and the Ed25519 signature both
+verify over M'. A receiver that cannot run ML-DSA-65 reports that it cannot
+verify. It never accepts on the Ed25519 signature alone.
 
-The signature does not cover `signature`. It does not establish freshness
-or rule out replay: `timestamp` and `receiver_id` are signed, and comparing
-them with the clock and the receiver's own name is the receiver's job. Key a
-replay cache on SHA-512(M), not on the signature value, because a second
-valid signature over the same M can be made (RFC 10073, section 9.2.2). A
-relay forwards the received text unchanged.
+The signature does not cover `signature`, and the check does not read it.
+It does not establish freshness or rule out replay: `timestamp` and
+`receiver_id` are signed, and comparing them with the clock and the
+receiver's own name is the receiver's job. Key a replay cache on SHA-512(M),
+not on the signature value, because a second valid signature over the same
+M can be made (RFC 10073, section 9.2.2). A relay forwards the received text
+unchanged.
 
 Test vectors: RFC 10073 Appendix E for the algorithm, and
 `tests/fixtures/handoff_composite_v1.json` for envelopes (M, M' and the

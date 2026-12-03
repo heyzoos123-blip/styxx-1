@@ -130,7 +130,13 @@ def test_tampering_with_signed_members():
         assert got(edit(MIN, f)) == "invalid/signature-mismatch"
     nfd = POS["non-ascii-nested"]["wire"].replace("caf\\u00e9", "cafe\\u0301")
     assert got(nfd) == "invalid/signature-mismatch"
-    assert got(edit(MIN, lambda o: o.update(signature="00" * 64))) == "valid/ok"     # not covered
+
+
+def test_signature_member_is_neither_covered_nor_read():
+    need_mldsa()
+    for value in ("ab" * 64, 5, {"a": 1}, None, [True]):
+        r = verify_composite(edit(MIN, lambda o: o.update(signature=value)), PK, sender_id="agent-a")
+        assert (r.status, r.reason) == ("valid", "ok") and "signature" not in r.payload
 
 
 def test_component_halves():

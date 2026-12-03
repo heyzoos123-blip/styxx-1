@@ -151,6 +151,26 @@ def test_number_spelling_gives_the_same_payload():
     assert type(a.payload["last_vitals"]["confidence"]) is type(b.payload["last_vitals"]["confidence"]) is int
 
 
+@pytest.mark.parametrize("x", [1e16, 2.0 ** 53, 2.0 ** 60, 1.7e18, -1e20, 1e21])
+def test_large_whole_doubles_sign_and_verify(x):
+    """RFC 8785 writes a whole double below 1e21 as plain digits in M."""
+    need_mldsa()
+    wire = ProtocolEnvelope(sender_id="agent-a", task_context={"x": x}).to_composite_json(SK)
+    r = verify_composite(wire, PK, sender_id="agent-a")
+    assert (r.status, r.reason) == ("valid", "ok")
+    assert r.payload["task_context"]["x"] == x and type(r.payload["task_context"]["x"]) is float
+
+
+def test_signed_bytes_may_be_longer_than_the_wire_limit():
+    need_mldsa()
+    wire = ProtocolEnvelope(sender_id="agent-a", task_context={"xs": [1e20] * 60000}).to_composite_json(SK)
+    from styxx.handoff import _message
+    assert len(wire.encode()) <= J.MAX_BYTES < len(_message(J.loads(wire)))
+    r = verify_composite(wire, PK, sender_id="agent-a")
+    assert (r.status, r.reason) == ("valid", "ok")
+    assert r.payload["task_context"]["xs"] == [1e20] * 60000
+
+
 def test_round_trip_and_dual_envelope():
     need_mldsa()
     seed = bytes.fromhex(FX["keys"]["legacy"]["seed_hex"])
@@ -168,6 +188,10 @@ def test_signing_refuses_what_it_cannot_carry():
     need_mldsa()
     with pytest.raises(ValueError, match="wire-not-i-json"):
         ProtocolEnvelope(sender_id="a", task_context={"n": 2 ** 53}).to_composite_json(SK)
+    near_limit = ProtocolEnvelope(sender_id="a", task_context={"pad": "a" * (J.MAX_BYTES - 3000)})
+    assert len(near_limit.to_json()) <= J.MAX_BYTES
+    with pytest.raises(ValueError, match="wire-too-large"):
+        near_limit.to_composite_json(SK)                 # sig adds about 6,900 bytes
     with pytest.raises(ValueError):
         ProtocolEnvelope(sender_id="a").to_composite_json(SK[:-1])
     env = ProtocolEnvelope(sender_id="a")

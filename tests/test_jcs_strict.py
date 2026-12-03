@@ -64,6 +64,16 @@ def test_numbers_agree_with_v8():
         assert J._number(x) == want, bits
 
 
+def test_canonical_text_reads_back_as_the_same_numbers():
+    value = J.loads('{"a":1e20,"b":2.0,"c":1152921504606846976e0,"d":-9007199254740991,"e":0.5}')
+    text = J.canonical(value)
+    assert text == '{"a":100000000000000000000,"b":2,"c":1152921504606847000,"d":-9007199254740991,"e":0.5}'
+    back = J.loads_canonical(text.encode("utf-8"))
+    assert back == {"a": 1e20, "b": 2, "c": 2.0 ** 60, "d": -9007199254740991, "e": 0.5}
+    assert [type(back[k]) for k in "abcde"] == [float, int, float, int, float]
+    assert J.canonical(back) == text
+
+
 def test_canonical_of_a_parse_is_independent_of_spelling():
     a = J.canonical(J.loads('{"x":1.0,"y":1E2,"z":"\\u00e9"}'))
     b = J.canonical(J.loads('{ "z" : "é", "y" : 100, "x" : 1 }'))

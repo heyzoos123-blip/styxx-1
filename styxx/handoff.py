@@ -436,7 +436,9 @@ class CompositeVerdict:
     ``.valid`` are true only for ``"valid"``.
 
     When valid: ``payload`` is the signed object read back from M, without
-    ``sig`` (every member the signature covers, unknown ones included);
+    ``sig`` (every member the signature covers, unknown ones included; a
+    whole number within +-(2**53 - 1) comes back as ``int``, any other
+    number as ``float``);
     ``envelope`` is ``ProtocolEnvelope.from_dict(payload)``;
     ``message_digest`` is the hex SHA-512 of M, the key for a replay cache.
     ``implementation`` names the library that ran the check.
@@ -596,6 +598,10 @@ def _composite_to_json(env: "ProtocolEnvelope", private_key: bytes) -> str:
     # Same spelling as to_json(): numbers keep the form the legacy
     # signature was computed over, so a dual envelope verifies both ways.
     wire = json.dumps(obj, sort_keys=True, separators=(",", ":"))
+    size = len(wire.encode("utf-8"))
+    if size > _jcs_strict.MAX_BYTES:
+        raise ValueError("this envelope cannot carry a composite signature: wire-too-large "
+                         "(%d bytes with sig, more than %d)" % (size, _jcs_strict.MAX_BYTES))
     verdict = verify_composite(wire, public_key, sender_id=obj["sender_id"])
     if not verdict.valid:
         raise RuntimeError("the signature just made does not verify (%s)" % verdict.reason)
@@ -690,8 +696,11 @@ def _verify_composite(wire: Any, public_key: Any, sender_id: Any) -> CompositeVe
     if good is not True:
         return _verdict("signature-mismatch", implementation=cap.library, **known)
 
-    # 8. hand back what the signature covers, read back from M itself
-    payload = _jcs_strict.loads(message)
+    # 8. hand back what the signature covers, read back from M itself. The
+    #    object already met the profile in step 1; M can be longer than the
+    #    wire and can spell a large whole double as digits, so the profile is
+    #    not applied to M again.
+    payload = _jcs_strict.loads_canonical(message)
     del payload["sig"]
     return _verdict("ok", payload=payload, envelope=ProtocolEnvelope.from_dict(payload),
                     message_digest=_hashlib.sha512(message).hexdigest(),

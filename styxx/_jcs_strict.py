@@ -15,7 +15,8 @@ requires of its input, plus two limits of this package:
 
 ``canonical`` writes the RFC 8785 JSON Canonicalization Scheme form of a
 value ``loads`` returned. Both raise :class:`Refused` with a reason code and
-nothing else. Not part of the public API.
+nothing else. ``loads_canonical`` reads that form back. Not part of the
+public API.
 """
 
 from __future__ import annotations
@@ -122,6 +123,23 @@ def loads(wire: Any) -> Any:
         raise Refused("wire-not-json", str(e)[:120]) from None
     _walk(value)
     return value
+
+
+def _canonical_int(text: str) -> Any:
+    n = int(text)
+    return n if abs(n) <= MAX_SAFE_INTEGER else float(n)
+
+
+def loads_canonical(data: bytes) -> Any:
+    """Read back UTF-8 text that :func:`canonical` wrote from a value
+    :func:`loads` accepted. The profile is not applied again: the value
+    already met it, and the canonical text can be longer than the input
+    was, because RFC 8785 writes a whole double below 1e21 in full (``1e20``
+    becomes 21 digits). Such a number is outside +-(2**53 - 1) only when it
+    came from a double (``canonical`` refuses larger integers), so it is
+    read back as that double; a whole number within the range comes back
+    as ``int``."""
+    return json.loads(bytes(data).decode("utf-8"), parse_int=_canonical_int)
 
 
 def _number(x: float) -> str:

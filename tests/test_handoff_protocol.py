@@ -189,3 +189,53 @@ def test_existing_handoff_receive_still_work():
     got = styxx.receive(hs.as_json())
     assert got.task == "t"
     assert got.sender_agent == "a"
+
+
+# ---------------------------------------------------------------------------
+# Composite signature (RFC 10073 id-MLDSA65-Ed25519-SHA512). These three run
+# in the nightly job with the signing extra; there a skip "could not import
+# ML-DSA" fails the build, so the ML-DSA path cannot go untested silently.
+# ---------------------------------------------------------------------------
+
+def _need_mldsa():
+    from styxx.handoff import composite_capability
+    cap = composite_capability()
+    if not cap.available:
+        pytest.skip("could not import ML-DSA: " + cap.code + ": " + cap.reason)
+
+
+def test_composite_roundtrip():
+    _need_mldsa()
+    from styxx.handoff import generate_composite_keypair, verify_composite
+    pk, sk = generate_composite_keypair()
+    env = ProtocolEnvelope(sender_id="agent-a", task_context={"task": "x"},
+                           last_vitals=Vitals(category="reasoning", confidence=0.9, gate="pass", trust=0.9))
+    wire = env.to_composite_json(sk)
+    r = verify_composite(wire, pk, sender_id="agent-a")
+    assert (r.status, r.reason) == ("valid", "ok")
+    assert r.envelope.task_context == {"task": "x"}
+
+
+def test_composite_is_never_valid_on_the_ed25519_half_alone():
+    _need_mldsa()
+    from styxx.handoff import generate_composite_keypair, verify_composite
+    pk, sk = generate_composite_keypair()
+    wire = ProtocolEnvelope(sender_id="agent-a").to_composite_json(sk)
+    o = json.loads(wire)
+    raw = bytes.fromhex(o["sig"]["value"])
+    o["sig"]["value"] = (bytes(3309) + raw[3309:]).hex()
+    assert verify_composite(json.dumps(o), pk, sender_id="agent-a").status == "invalid"
+
+
+def test_legacy_signing_unchanged_next_to_composite():
+    _need_mldsa()
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from styxx.handoff import generate_composite_keypair
+    legacy = Ed25519PrivateKey.generate()
+    seed = legacy.private_bytes_raw()
+    pub = legacy.public_key().public_bytes_raw()
+    _, sk = generate_composite_keypair()
+    env = ProtocolEnvelope(sender_id="agent-a", task_context={"task": "x"})
+    env.sign(seed)
+    wire = env.to_composite_json(sk)
+    assert ProtocolEnvelope.from_json(wire).verify(pub) is True

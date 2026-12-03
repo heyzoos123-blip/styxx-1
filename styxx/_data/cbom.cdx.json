@@ -1,0 +1,549 @@
+{
+ "bomFormat": "CycloneDX",
+ "components": [
+  {
+   "bom-ref": "crypto/algorithm/mldsa65-ed25519-sha512",
+   "cryptoProperties": {
+    "algorithmProperties": {
+     "algorithmFamily": "ML-DSA",
+     "certificationLevel": [
+      "none"
+     ],
+     "cryptoFunctions": [
+      "keygen",
+      "sign",
+      "verify"
+     ],
+     "executionEnvironment": "software-plain-ram",
+     "implementationPlatform": "generic",
+     "nistQuantumSecurityLevel": 3,
+     "parameterSetIdentifier": "65",
+     "primitive": "signature"
+    },
+    "assetType": "algorithm",
+    "oid": "1.3.6.1.5.5.7.6.48"
+   },
+   "name": "id-MLDSA65-Ed25519-SHA512",
+   "properties": [
+    {
+     "name": "styxx:quantum",
+     "value": "holds while ML-DSA-65 holds"
+    },
+    {
+     "name": "styxx:role",
+     "value": "RFC 10073 composite signature in the optional sig member of styxx-handoff/1 envelopes; valid only when both component signatures verify"
+    },
+    {
+     "name": "styxx:explained-in",
+     "value": "docs/security/post-quantum.md"
+    }
+   ],
+   "type": "cryptographic-asset"
+  },
+  {
+   "bom-ref": "crypto/algorithm/ml-dsa-65",
+   "cryptoProperties": {
+    "algorithmProperties": {
+     "algorithmFamily": "ML-DSA",
+     "certificationLevel": [
+      "none"
+     ],
+     "classicalSecurityLevel": 192,
+     "cryptoFunctions": [
+      "keygen",
+      "sign",
+      "verify"
+     ],
+     "executionEnvironment": "software-plain-ram",
+     "implementationPlatform": "generic",
+     "nistQuantumSecurityLevel": 3,
+     "parameterSetIdentifier": "65",
+     "primitive": "signature"
+    },
+    "assetType": "algorithm",
+    "oid": "2.16.840.1.101.3.4.3.18"
+   },
+   "name": "ML-DSA-65",
+   "properties": [
+    {
+     "name": "styxx:quantum",
+     "value": "designed to resist known quantum attacks (an assumption, not a guarantee)"
+    },
+    {
+     "name": "styxx:role",
+     "value": "FIPS 204 component of the composite signature, through the optional cryptography package"
+    },
+    {
+     "name": "styxx:explained-in",
+     "value": "docs/security/post-quantum.md"
+    }
+   ],
+   "type": "cryptographic-asset"
+  },
+  {
+   "bom-ref": "crypto/algorithm/ed25519",
+   "cryptoProperties": {
+    "algorithmProperties": {
+     "algorithmFamily": "EdDSA",
+     "certificationLevel": [
+      "none"
+     ],
+     "classicalSecurityLevel": 128,
+     "cryptoFunctions": [
+      "keygen",
+      "sign",
+      "verify"
+     ],
+     "executionEnvironment": "software-plain-ram",
+     "implementationPlatform": "generic",
+     "nistQuantumSecurityLevel": 0,
+     "primitive": "signature"
+    },
+    "assetType": "algorithm",
+    "oid": "1.3.101.112"
+   },
+   "name": "Ed25519",
+   "properties": [
+    {
+     "name": "styxx:quantum",
+     "value": "broken"
+    },
+    {
+     "name": "styxx:role",
+     "value": "the signature member of styxx-handoff/1 envelopes, and the classical component of the composite"
+    },
+    {
+     "name": "styxx:explained-in",
+     "value": "docs/security/post-quantum.md"
+    }
+   ],
+   "type": "cryptographic-asset"
+  },
+  {
+   "bom-ref": "crypto/algorithm/sha-512",
+   "cryptoProperties": {
+    "algorithmProperties": {
+     "algorithmFamily": "SHA-2",
+     "certificationLevel": [
+      "none"
+     ],
+     "classicalSecurityLevel": 256,
+     "cryptoFunctions": [
+      "digest"
+     ],
+     "executionEnvironment": "software-plain-ram",
+     "implementationPlatform": "generic",
+     "nistQuantumSecurityLevel": 4,
+     "parameterSetIdentifier": "512",
+     "primitive": "hash"
+    },
+    "assetType": "algorithm",
+    "oid": "2.16.840.1.101.3.4.2.3"
+   },
+   "name": "SHA-512",
+   "properties": [
+    {
+     "name": "styxx:quantum",
+     "value": "weakened, not broken"
+    },
+    {
+     "name": "styxx:role",
+     "value": "pre-hash of the composite signature and the replay key of a verified envelope; named in the time-stamp code"
+    },
+    {
+     "name": "styxx:explained-in",
+     "value": "docs/security/post-quantum.md"
+    }
+   ],
+   "type": "cryptographic-asset"
+  },
+  {
+   "bom-ref": "crypto/algorithm/sha-384",
+   "cryptoProperties": {
+    "algorithmProperties": {
+     "algorithmFamily": "SHA-2",
+     "certificationLevel": [
+      "none"
+     ],
+     "classicalSecurityLevel": 192,
+     "cryptoFunctions": [
+      "digest"
+     ],
+     "executionEnvironment": "software-plain-ram",
+     "implementationPlatform": "generic",
+     "nistQuantumSecurityLevel": 4,
+     "parameterSetIdentifier": "384",
+     "primitive": "hash"
+    },
+    "assetType": "algorithm",
+    "oid": "2.16.840.1.101.3.4.2.2"
+   },
+   "name": "SHA-384",
+   "properties": [
+    {
+     "name": "styxx:quantum",
+     "value": "weakened, not broken"
+    },
+    {
+     "name": "styxx:role",
+     "value": "named in the time-stamp code"
+    },
+    {
+     "name": "styxx:explained-in",
+     "value": "docs/security/post-quantum.md"
+    }
+   ],
+   "type": "cryptographic-asset"
+  },
+  {
+   "bom-ref": "crypto/algorithm/sha-256",
+   "cryptoProperties": {
+    "algorithmProperties": {
+     "algorithmFamily": "SHA-2",
+     "certificationLevel": [
+      "none"
+     ],
+     "classicalSecurityLevel": 128,
+     "cryptoFunctions": [
+      "digest"
+     ],
+     "executionEnvironment": "software-plain-ram",
+     "implementationPlatform": "generic",
+     "nistQuantumSecurityLevel": 2,
+     "parameterSetIdentifier": "256",
+     "primitive": "hash"
+    },
+    "assetType": "algorithm",
+    "oid": "2.16.840.1.101.3.4.2.1"
+   },
+   "name": "SHA-256",
+   "properties": [
+    {
+     "name": "styxx:quantum",
+     "value": "weakened, not broken"
+    },
+    {
+     "name": "styxx:role",
+     "value": "content addresses, digests, commitments and hash chains across the package; the composite key identifier (kid)"
+    },
+    {
+     "name": "styxx:explained-in",
+     "value": "docs/security/post-quantum.md"
+    }
+   ],
+   "type": "cryptographic-asset"
+  },
+  {
+   "bom-ref": "crypto/algorithm/sha-224",
+   "cryptoProperties": {
+    "algorithmProperties": {
+     "algorithmFamily": "SHA-2",
+     "certificationLevel": [
+      "none"
+     ],
+     "classicalSecurityLevel": 112,
+     "cryptoFunctions": [
+      "digest"
+     ],
+     "executionEnvironment": "software-plain-ram",
+     "implementationPlatform": "generic",
+     "nistQuantumSecurityLevel": 0,
+     "parameterSetIdentifier": "224",
+     "primitive": "hash"
+    },
+    "assetType": "algorithm",
+    "oid": "2.16.840.1.101.3.4.2.4"
+   },
+   "name": "SHA-224",
+   "properties": [
+    {
+     "name": "styxx:quantum",
+     "value": "weakened, not broken"
+    },
+    {
+     "name": "styxx:role",
+     "value": "named in the time-stamp code"
+    },
+    {
+     "name": "styxx:explained-in",
+     "value": "docs/security/post-quantum.md"
+    }
+   ],
+   "type": "cryptographic-asset"
+  },
+  {
+   "bom-ref": "crypto/algorithm/sha-1",
+   "cryptoProperties": {
+    "algorithmProperties": {
+     "algorithmFamily": "SHA-1",
+     "certificationLevel": [
+      "none"
+     ],
+     "cryptoFunctions": [
+      "digest"
+     ],
+     "executionEnvironment": "software-plain-ram",
+     "implementationPlatform": "generic",
+     "nistQuantumSecurityLevel": 0,
+     "parameterSetIdentifier": "160",
+     "primitive": "hash"
+    },
+    "assetType": "algorithm",
+    "oid": "1.3.14.3.2.26"
+   },
+   "name": "SHA-1",
+   "properties": [
+    {
+     "name": "styxx:quantum",
+     "value": "classical limitation: collisions can be computed today without a quantum computer"
+    },
+    {
+     "name": "styxx:role",
+     "value": "git object identifiers, computed to match git's; named in the time-stamp code"
+    },
+    {
+     "name": "styxx:explained-in",
+     "value": "docs/security/post-quantum.md"
+    }
+   ],
+   "type": "cryptographic-asset"
+  },
+  {
+   "bom-ref": "crypto/algorithm/ripemd-160",
+   "cryptoProperties": {
+    "algorithmProperties": {
+     "algorithmFamily": "RIPEMD",
+     "certificationLevel": [
+      "none"
+     ],
+     "classicalSecurityLevel": 80,
+     "cryptoFunctions": [
+      "digest"
+     ],
+     "executionEnvironment": "software-plain-ram",
+     "implementationPlatform": "generic",
+     "nistQuantumSecurityLevel": 0,
+     "parameterSetIdentifier": "160",
+     "primitive": "hash"
+    },
+    "assetType": "algorithm",
+    "oid": "1.3.36.3.2.1"
+   },
+   "name": "RIPEMD-160",
+   "properties": [
+    {
+     "name": "styxx:quantum",
+     "value": "classical limitation: its 160-bit output gives 80-bit collision resistance without a quantum computer"
+    },
+    {
+     "name": "styxx:role",
+     "value": "named in the time-stamp code"
+    },
+    {
+     "name": "styxx:explained-in",
+     "value": "docs/security/post-quantum.md"
+    }
+   ],
+   "type": "cryptographic-asset"
+  },
+  {
+   "bom-ref": "crypto/algorithm/os-random",
+   "cryptoProperties": {
+    "algorithmProperties": {
+     "certificationLevel": [
+      "none"
+     ],
+     "cryptoFunctions": [
+      "generate"
+     ],
+     "executionEnvironment": "software-plain-ram",
+     "implementationPlatform": "generic",
+     "primitive": "drbg"
+    },
+    "assetType": "algorithm"
+   },
+   "name": "Operating system random generator (os.urandom, secrets)",
+   "properties": [
+    {
+     "name": "styxx:quantum",
+     "value": "not affected"
+    },
+    {
+     "name": "styxx:role",
+     "value": "keys, salts and nonces"
+    },
+    {
+     "name": "styxx:explained-in",
+     "value": "docs/security/post-quantum.md"
+    }
+   ],
+   "type": "cryptographic-asset"
+  },
+  {
+   "bom-ref": "crypto/protocol/tls",
+   "cryptoProperties": {
+    "assetType": "protocol",
+    "protocolProperties": {
+     "type": "tls"
+    }
+   },
+   "name": "TLS (HTTPS client)",
+   "properties": [
+    {
+     "name": "styxx:quantum",
+     "value": "broken where the key exchange or certificate signature is classical; chosen by the platform's Python and OpenSSL and by the server, not by styxx"
+    },
+    {
+     "name": "styxx:role",
+     "value": "network fetches"
+    },
+    {
+     "name": "styxx:explained-in",
+     "value": "docs/security/post-quantum.md"
+    }
+   ],
+   "type": "cryptographic-asset"
+  },
+  {
+   "bom-ref": "crypto/protocol/rfc3161",
+   "cryptoProperties": {
+    "assetType": "protocol",
+    "protocolProperties": {
+     "type": "other"
+    }
+   },
+   "name": "RFC 3161 time-stamp tokens",
+   "properties": [
+    {
+     "name": "styxx:quantum",
+     "value": "broken where the authority's signature is RSA or ECDSA: a token naming any time could be made"
+    },
+    {
+     "name": "styxx:role",
+     "value": "time evidence for preregistrations, through the openssl command-line tool"
+    },
+    {
+     "name": "styxx:explained-in",
+     "value": "docs/security/post-quantum.md"
+    }
+   ],
+   "type": "cryptographic-asset"
+  },
+  {
+   "bom-ref": "crypto/protocol/opentimestamps",
+   "cryptoProperties": {
+    "assetType": "protocol",
+    "protocolProperties": {
+     "type": "other"
+    }
+   },
+   "name": "OpenTimestamps proofs",
+   "properties": [
+    {
+     "name": "styxx:quantum",
+     "value": "weakened, not broken, along the hash path; trust rests on the Bitcoin chain the proof ends in"
+    },
+    {
+     "name": "styxx:role",
+     "value": "time evidence for preregistrations"
+    },
+    {
+     "name": "styxx:explained-in",
+     "value": "docs/security/post-quantum.md"
+    }
+   ],
+   "type": "cryptographic-asset"
+  },
+  {
+   "bom-ref": "crypto/key/solana-creator",
+   "cryptoProperties": {
+    "assetType": "related-crypto-material",
+    "relatedCryptoMaterialProperties": {
+     "algorithmRef": "crypto/algorithm/ed25519",
+     "format": "base58",
+     "type": "public-key",
+     "value": "74gZN4yQjGCMpHqmWWSEYkNKwrb1TUybXWhAD6vMoMQ2"
+    }
+   },
+   "name": "Solana account of the styxx.clock anchors",
+   "properties": [
+    {
+     "name": "styxx:quantum",
+     "value": "broken: the account address is an Ed25519 public key"
+    },
+    {
+     "name": "styxx:role",
+     "value": "the account whose memos styxx.clock reads through RPC servers; the package checks no Solana signature itself"
+    },
+    {
+     "name": "styxx:explained-in",
+     "value": "docs/security/post-quantum.md"
+    }
+   ],
+   "type": "cryptographic-asset"
+  },
+  {
+   "bom-ref": "pkg:pypi/cryptography",
+   "name": "cryptography",
+   "properties": [
+    {
+     "name": "styxx:role",
+     "value": "ML-DSA-65 and Ed25519 (extra: signing); ML-DSA is found by running RFC 10073 Appendix E, not by version"
+    }
+   ],
+   "purl": "pkg:pypi/cryptography",
+   "scope": "optional",
+   "type": "library"
+  }
+ ],
+ "dependencies": [
+  {
+   "dependsOn": [
+    "crypto/algorithm/ml-dsa-65",
+    "crypto/algorithm/ed25519",
+    "crypto/algorithm/sha-512"
+   ],
+   "ref": "crypto/algorithm/mldsa65-ed25519-sha512"
+  },
+  {
+   "dependsOn": [
+    "crypto/algorithm/mldsa65-ed25519-sha512",
+    "crypto/algorithm/ml-dsa-65",
+    "crypto/algorithm/ed25519",
+    "crypto/algorithm/sha-512",
+    "crypto/algorithm/sha-384",
+    "crypto/algorithm/sha-256",
+    "crypto/algorithm/sha-224",
+    "crypto/algorithm/sha-1",
+    "crypto/algorithm/ripemd-160",
+    "crypto/algorithm/os-random",
+    "crypto/protocol/tls",
+    "crypto/protocol/rfc3161",
+    "crypto/protocol/opentimestamps",
+    "crypto/key/solana-creator",
+    "pkg:pypi/cryptography"
+   ],
+   "ref": "pkg:pypi/styxx"
+  }
+ ],
+ "metadata": {
+  "component": {
+   "bom-ref": "pkg:pypi/styxx",
+   "name": "styxx",
+   "purl": "pkg:pypi/styxx",
+   "type": "library"
+  },
+  "properties": [
+   {
+    "name": "styxx:cbom:scope",
+    "value": "the Python package styxx, as installed from the wheel this file ships in; scripts, the web verifier and the GitHub Action are outside it"
+   },
+   {
+    "name": "styxx:cbom:generator",
+    "value": "scripts/cbom.py"
+   }
+  ]
+ },
+ "specVersion": "1.7",
+ "version": 1
+}

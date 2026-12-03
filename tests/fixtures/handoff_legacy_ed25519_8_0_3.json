@@ -1,0 +1,178 @@
+{
+ "cases": [
+  {
+   "canonical_bytes_hex": "7b226c6173745f766974616c73223a7b2263617465676f7279223a22726561736f6e696e67222c22636f6e666964656e6365223a312e302c2267617465223a2270617373222c227472757374223a302e387d2c2270726f746f636f6c223a2273747978782d68616e646f66662f31222c2272656365697665725f6964223a6e756c6c2c2273656e6465725f6964223a226167656e742d61222c227461736b5f636f6e74657874223a7b227461736b223a2274227d2c2274696d657374616d70223a313730303030303030302e307d",
+   "canonical_bytes_utf8": "{\"last_vitals\":{\"category\":\"reasoning\",\"confidence\":1.0,\"gate\":\"pass\",\"trust\":0.8},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-a\",\"task_context\":{\"task\":\"t\"},\"timestamp\":1700000000.0}",
+   "name": "minimal",
+   "reserialized": "{\"last_vitals\":{\"category\":\"reasoning\",\"confidence\":1.0,\"gate\":\"pass\",\"trust\":0.8},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-a\",\"signature\":\"cdf2ab6caf82deb573980e541f000878d5ae199eeb5eac2711cd03ae244d825f3b882b50ce37d274801f499e5ed44c3364fe6f1ff5e29f56a3930fdbb6684508\",\"task_context\":{\"task\":\"t\"},\"timestamp\":1700000000.0}",
+   "signature": "cdf2ab6caf82deb573980e541f000878d5ae199eeb5eac2711cd03ae244d825f3b882b50ce37d274801f499e5ed44c3364fe6f1ff5e29f56a3930fdbb6684508",
+   "tampered": [
+    {
+     "what": "sender_id changed",
+     "wire": "{\"last_vitals\":{\"category\":\"reasoning\",\"confidence\":1.0,\"gate\":\"pass\",\"trust\":0.8},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-ax\",\"signature\":\"cdf2ab6caf82deb573980e541f000878d5ae199eeb5eac2711cd03ae244d825f3b882b50ce37d274801f499e5ed44c3364fe6f1ff5e29f56a3930fdbb6684508\",\"task_context\":{\"task\":\"t\"},\"timestamp\":1700000000.0}"
+    },
+    {
+     "what": "task_context key added",
+     "wire": "{\"last_vitals\":{\"category\":\"reasoning\",\"confidence\":1.0,\"gate\":\"pass\",\"trust\":0.8},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-a\",\"signature\":\"cdf2ab6caf82deb573980e541f000878d5ae199eeb5eac2711cd03ae244d825f3b882b50ce37d274801f499e5ed44c3364fe6f1ff5e29f56a3930fdbb6684508\",\"task_context\":{\"injected\":1,\"task\":\"t\"},\"timestamp\":1700000000.0}"
+    },
+    {
+     "what": "signature last hex digit changed",
+     "wire": "{\"last_vitals\":{\"category\":\"reasoning\",\"confidence\":1.0,\"gate\":\"pass\",\"trust\":0.8},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-a\",\"signature\":\"cdf2ab6caf82deb573980e541f000878d5ae199eeb5eac2711cd03ae244d825f3b882b50ce37d274801f499e5ed44c3364fe6f1ff5e29f56a3930fdbb6684500\",\"task_context\":{\"task\":\"t\"},\"timestamp\":1700000000.0}"
+    },
+    {
+     "what": "timestamp + 1",
+     "wire": "{\"last_vitals\":{\"category\":\"reasoning\",\"confidence\":1.0,\"gate\":\"pass\",\"trust\":0.8},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-a\",\"signature\":\"cdf2ab6caf82deb573980e541f000878d5ae199eeb5eac2711cd03ae244d825f3b882b50ce37d274801f499e5ed44c3364fe6f1ff5e29f56a3930fdbb6684508\",\"task_context\":{\"task\":\"t\"},\"timestamp\":1700000001.0}"
+    }
+   ],
+   "validate_ok": true,
+   "wire": "{\"last_vitals\":{\"category\":\"reasoning\",\"confidence\":1.0,\"gate\":\"pass\",\"trust\":0.8},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-a\",\"signature\":\"cdf2ab6caf82deb573980e541f000878d5ae199eeb5eac2711cd03ae244d825f3b882b50ce37d274801f499e5ed44c3364fe6f1ff5e29f56a3930fdbb6684508\",\"task_context\":{\"task\":\"t\"},\"timestamp\":1700000000.0}"
+  },
+  {
+   "canonical_bytes_hex": "7b226c6173745f766974616c73223a7b2263617465676f7279223a2272657472696576616c222c22636f686572656e6365223a302e37322c22636f6e666964656e6365223a302e38372c22666f7265636173745f7269736b223a226c6f77222c2267617465223a227761726e222c226d6f6f64223a22737465616479222c227472757374223a302e38377d2c2270726f746f636f6c223a2273747978782d68616e646f66662f31222c2272656365697665725f6964223a226167656e742d62222c2273656e6465725f6964223a226167656e742d61222c227461736b5f636f6e74657874223a7b2264617461223a7b227265706f72745f6964223a2271342d32303235227d2c227461736b223a2273756d6d6172697a652071342066696e616e6369616c73227d2c2274686f75676874223a22436f6d707574656420513420726576656e75652066726f6d206c696e65206974656d733b2063726f73732d636865636b656420746f74616c732e222c2274696d657374616d70223a313733343536373839302e3132332c227472757374223a302e38377d",
+   "canonical_bytes_utf8": "{\"last_vitals\":{\"category\":\"retrieval\",\"coherence\":0.72,\"confidence\":0.87,\"forecast_risk\":\"low\",\"gate\":\"warn\",\"mood\":\"steady\",\"trust\":0.87},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":\"agent-b\",\"sender_id\":\"agent-a\",\"task_context\":{\"data\":{\"report_id\":\"q4-2025\"},\"task\":\"summarize q4 financials\"},\"thought\":\"Computed Q4 revenue from line items; cross-checked totals.\",\"timestamp\":1734567890.123,\"trust\":0.87}",
+   "name": "all-optional-fields",
+   "reserialized": "{\"last_vitals\":{\"category\":\"retrieval\",\"coherence\":0.72,\"confidence\":0.87,\"forecast_risk\":\"low\",\"gate\":\"warn\",\"mood\":\"steady\",\"trust\":0.87},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":\"agent-b\",\"sender_id\":\"agent-a\",\"signature\":\"05686c80961e142319db2f1b9a7112d9da11dcd5955b6ae4883b4dcde656cc96ad7f14485cc38f0ec55588280f4933f7816d7dbe6d3a345ca916a331c422600e\",\"task_context\":{\"data\":{\"report_id\":\"q4-2025\"},\"task\":\"summarize q4 financials\"},\"thought\":\"Computed Q4 revenue from line items; cross-checked totals.\",\"timestamp\":1734567890.123,\"trust\":0.87}",
+   "signature": "05686c80961e142319db2f1b9a7112d9da11dcd5955b6ae4883b4dcde656cc96ad7f14485cc38f0ec55588280f4933f7816d7dbe6d3a345ca916a331c422600e",
+   "tampered": [
+    {
+     "what": "sender_id changed",
+     "wire": "{\"last_vitals\":{\"category\":\"retrieval\",\"coherence\":0.72,\"confidence\":0.87,\"forecast_risk\":\"low\",\"gate\":\"warn\",\"mood\":\"steady\",\"trust\":0.87},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":\"agent-b\",\"sender_id\":\"agent-ax\",\"signature\":\"05686c80961e142319db2f1b9a7112d9da11dcd5955b6ae4883b4dcde656cc96ad7f14485cc38f0ec55588280f4933f7816d7dbe6d3a345ca916a331c422600e\",\"task_context\":{\"data\":{\"report_id\":\"q4-2025\"},\"task\":\"summarize q4 financials\"},\"thought\":\"Computed Q4 revenue from line items; cross-checked totals.\",\"timestamp\":1734567890.123,\"trust\":0.87}"
+    },
+    {
+     "what": "task_context key added",
+     "wire": "{\"last_vitals\":{\"category\":\"retrieval\",\"coherence\":0.72,\"confidence\":0.87,\"forecast_risk\":\"low\",\"gate\":\"warn\",\"mood\":\"steady\",\"trust\":0.87},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":\"agent-b\",\"sender_id\":\"agent-a\",\"signature\":\"05686c80961e142319db2f1b9a7112d9da11dcd5955b6ae4883b4dcde656cc96ad7f14485cc38f0ec55588280f4933f7816d7dbe6d3a345ca916a331c422600e\",\"task_context\":{\"data\":{\"report_id\":\"q4-2025\"},\"injected\":1,\"task\":\"summarize q4 financials\"},\"thought\":\"Computed Q4 revenue from line items; cross-checked totals.\",\"timestamp\":1734567890.123,\"trust\":0.87}"
+    },
+    {
+     "what": "signature last hex digit changed",
+     "wire": "{\"last_vitals\":{\"category\":\"retrieval\",\"coherence\":0.72,\"confidence\":0.87,\"forecast_risk\":\"low\",\"gate\":\"warn\",\"mood\":\"steady\",\"trust\":0.87},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":\"agent-b\",\"sender_id\":\"agent-a\",\"signature\":\"05686c80961e142319db2f1b9a7112d9da11dcd5955b6ae4883b4dcde656cc96ad7f14485cc38f0ec55588280f4933f7816d7dbe6d3a345ca916a331c4226000\",\"task_context\":{\"data\":{\"report_id\":\"q4-2025\"},\"task\":\"summarize q4 financials\"},\"thought\":\"Computed Q4 revenue from line items; cross-checked totals.\",\"timestamp\":1734567890.123,\"trust\":0.87}"
+    },
+    {
+     "what": "timestamp + 1",
+     "wire": "{\"last_vitals\":{\"category\":\"retrieval\",\"coherence\":0.72,\"confidence\":0.87,\"forecast_risk\":\"low\",\"gate\":\"warn\",\"mood\":\"steady\",\"trust\":0.87},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":\"agent-b\",\"sender_id\":\"agent-a\",\"signature\":\"05686c80961e142319db2f1b9a7112d9da11dcd5955b6ae4883b4dcde656cc96ad7f14485cc38f0ec55588280f4933f7816d7dbe6d3a345ca916a331c422600e\",\"task_context\":{\"data\":{\"report_id\":\"q4-2025\"},\"task\":\"summarize q4 financials\"},\"thought\":\"Computed Q4 revenue from line items; cross-checked totals.\",\"timestamp\":1734567891.123,\"trust\":0.87}"
+    }
+   ],
+   "validate_ok": true,
+   "wire": "{\"last_vitals\":{\"category\":\"retrieval\",\"coherence\":0.72,\"confidence\":0.87,\"forecast_risk\":\"low\",\"gate\":\"warn\",\"mood\":\"steady\",\"trust\":0.87},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":\"agent-b\",\"sender_id\":\"agent-a\",\"signature\":\"05686c80961e142319db2f1b9a7112d9da11dcd5955b6ae4883b4dcde656cc96ad7f14485cc38f0ec55588280f4933f7816d7dbe6d3a345ca916a331c422600e\",\"task_context\":{\"data\":{\"report_id\":\"q4-2025\"},\"task\":\"summarize q4 financials\"},\"thought\":\"Computed Q4 revenue from line items; cross-checked totals.\",\"timestamp\":1734567890.123,\"trust\":0.87}"
+  },
+  {
+   "canonical_bytes_hex": "7b226c6173745f766974616c73223a7b2263617465676f7279223a22756e6b6e6f776e222c22636f6e666964656e6365223a302e302c2267617465223a2270656e64696e67222c227472757374223a302e377d2c2270726f746f636f6c223a2273747978782d68616e646f66662f31222c2272656365697665725f6964223a6e756c6c2c2273656e6465725f6964223a226167656e742d61222c227461736b5f636f6e74657874223a7b7d2c2274696d657374616d70223a313730303030303030312e357d",
+   "canonical_bytes_utf8": "{\"last_vitals\":{\"category\":\"unknown\",\"confidence\":0.0,\"gate\":\"pending\",\"trust\":0.7},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-a\",\"task_context\":{},\"timestamp\":1700000001.5}",
+   "name": "default-vitals",
+   "reserialized": "{\"last_vitals\":{\"category\":\"unknown\",\"confidence\":0.0,\"gate\":\"pending\",\"trust\":0.7},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-a\",\"signature\":\"183ef6f4feacc713098a7448d68f47b2d3fbf35b7360ec96063ad35e98a3bc765713f33054a4610aab8b0ea17993e7d0a2e9bd836c82ccb2a1dd174c90851f0e\",\"task_context\":{},\"timestamp\":1700000001.5}",
+   "signature": "183ef6f4feacc713098a7448d68f47b2d3fbf35b7360ec96063ad35e98a3bc765713f33054a4610aab8b0ea17993e7d0a2e9bd836c82ccb2a1dd174c90851f0e",
+   "tampered": [
+    {
+     "what": "sender_id changed",
+     "wire": "{\"last_vitals\":{\"category\":\"unknown\",\"confidence\":0.0,\"gate\":\"pending\",\"trust\":0.7},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-ax\",\"signature\":\"183ef6f4feacc713098a7448d68f47b2d3fbf35b7360ec96063ad35e98a3bc765713f33054a4610aab8b0ea17993e7d0a2e9bd836c82ccb2a1dd174c90851f0e\",\"task_context\":{},\"timestamp\":1700000001.5}"
+    },
+    {
+     "what": "task_context key added",
+     "wire": "{\"last_vitals\":{\"category\":\"unknown\",\"confidence\":0.0,\"gate\":\"pending\",\"trust\":0.7},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-a\",\"signature\":\"183ef6f4feacc713098a7448d68f47b2d3fbf35b7360ec96063ad35e98a3bc765713f33054a4610aab8b0ea17993e7d0a2e9bd836c82ccb2a1dd174c90851f0e\",\"task_context\":{\"injected\":1},\"timestamp\":1700000001.5}"
+    },
+    {
+     "what": "signature last hex digit changed",
+     "wire": "{\"last_vitals\":{\"category\":\"unknown\",\"confidence\":0.0,\"gate\":\"pending\",\"trust\":0.7},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-a\",\"signature\":\"183ef6f4feacc713098a7448d68f47b2d3fbf35b7360ec96063ad35e98a3bc765713f33054a4610aab8b0ea17993e7d0a2e9bd836c82ccb2a1dd174c90851f00\",\"task_context\":{},\"timestamp\":1700000001.5}"
+    },
+    {
+     "what": "timestamp + 1",
+     "wire": "{\"last_vitals\":{\"category\":\"unknown\",\"confidence\":0.0,\"gate\":\"pending\",\"trust\":0.7},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-a\",\"signature\":\"183ef6f4feacc713098a7448d68f47b2d3fbf35b7360ec96063ad35e98a3bc765713f33054a4610aab8b0ea17993e7d0a2e9bd836c82ccb2a1dd174c90851f0e\",\"task_context\":{},\"timestamp\":1700000002.5}"
+    }
+   ],
+   "validate_ok": true,
+   "wire": "{\"last_vitals\":{\"category\":\"unknown\",\"confidence\":0.0,\"gate\":\"pending\",\"trust\":0.7},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-a\",\"signature\":\"183ef6f4feacc713098a7448d68f47b2d3fbf35b7360ec96063ad35e98a3bc765713f33054a4610aab8b0ea17993e7d0a2e9bd836c82ccb2a1dd174c90851f0e\",\"task_context\":{},\"timestamp\":1700000001.5}"
+  },
+  {
+   "canonical_bytes_hex": "7b226c6173745f766974616c73223a7b2263617465676f7279223a226372656174697665222c22636f6e666964656e6365223a302e352c2267617465223a2270617373222c226d6f6f64223a22c3bc626572222c227472757374223a302e357d2c2270726f746f636f6c223a2273747978782d68616e646f66662f31222c2272656365697665725f6964223a22e58f97e4bfa1e88085222c2273656e6465725f6964223a226167656e742dc3a9222c227461736b5f636f6e74657874223a7b2261c3a9223a312c227a223a22e280a8206c696e6520736570222c22e382bfe382b9e382af223a2272c3a973756dc3a920f09f9880227d2c2274686f75676874223a22636166c3a920e2809420e697a5e69cace8aa9e20f09fa7aa205c2271756f7465645c22205c5c206261636b5c745461625c6e4e4c222c2274696d657374616d70223a313730303030303030322e307d",
+   "canonical_bytes_utf8": "{\"last_vitals\":{\"category\":\"creative\",\"confidence\":0.5,\"gate\":\"pass\",\"mood\":\"\u00fcber\",\"trust\":0.5},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":\"\u53d7\u4fe1\u8005\",\"sender_id\":\"agent-\u00e9\",\"task_context\":{\"a\u00e9\":1,\"z\":\"\u2028 line sep\",\"\u30bf\u30b9\u30af\":\"r\u00e9sum\u00e9 \ud83d\ude00\"},\"thought\":\"caf\u00e9 \u2014 \u65e5\u672c\u8a9e \ud83e\uddea \\\"quoted\\\" \\\\ back\\tTab\\nNL\",\"timestamp\":1700000002.0}",
+   "name": "non-ascii",
+   "reserialized": "{\"last_vitals\":{\"category\":\"creative\",\"confidence\":0.5,\"gate\":\"pass\",\"mood\":\"\\u00fcber\",\"trust\":0.5},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":\"\\u53d7\\u4fe1\\u8005\",\"sender_id\":\"agent-\\u00e9\",\"signature\":\"71eb8dcf3623ad2a9d996456a4659d18f570bfdb5e0cb2cf7e146d24ce072b1844277dfc3001d80eeb7df7e79a5746553f991b770bfcff9410a886ac228efd00\",\"task_context\":{\"a\\u00e9\":1,\"z\":\"\\u2028 line sep\",\"\\u30bf\\u30b9\\u30af\":\"r\\u00e9sum\\u00e9 \\ud83d\\ude00\"},\"thought\":\"caf\\u00e9 \\u2014 \\u65e5\\u672c\\u8a9e \\ud83e\\uddea \\\"quoted\\\" \\\\ back\\tTab\\nNL\",\"timestamp\":1700000002.0}",
+   "signature": "71eb8dcf3623ad2a9d996456a4659d18f570bfdb5e0cb2cf7e146d24ce072b1844277dfc3001d80eeb7df7e79a5746553f991b770bfcff9410a886ac228efd00",
+   "tampered": [
+    {
+     "what": "sender_id changed",
+     "wire": "{\"last_vitals\":{\"category\":\"creative\",\"confidence\":0.5,\"gate\":\"pass\",\"mood\":\"\\u00fcber\",\"trust\":0.5},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":\"\\u53d7\\u4fe1\\u8005\",\"sender_id\":\"agent-\\u00e9x\",\"signature\":\"71eb8dcf3623ad2a9d996456a4659d18f570bfdb5e0cb2cf7e146d24ce072b1844277dfc3001d80eeb7df7e79a5746553f991b770bfcff9410a886ac228efd00\",\"task_context\":{\"a\\u00e9\":1,\"z\":\"\\u2028 line sep\",\"\\u30bf\\u30b9\\u30af\":\"r\\u00e9sum\\u00e9 \\ud83d\\ude00\"},\"thought\":\"caf\\u00e9 \\u2014 \\u65e5\\u672c\\u8a9e \\ud83e\\uddea \\\"quoted\\\" \\\\ back\\tTab\\nNL\",\"timestamp\":1700000002.0}"
+    },
+    {
+     "what": "task_context key added",
+     "wire": "{\"last_vitals\":{\"category\":\"creative\",\"confidence\":0.5,\"gate\":\"pass\",\"mood\":\"\\u00fcber\",\"trust\":0.5},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":\"\\u53d7\\u4fe1\\u8005\",\"sender_id\":\"agent-\\u00e9\",\"signature\":\"71eb8dcf3623ad2a9d996456a4659d18f570bfdb5e0cb2cf7e146d24ce072b1844277dfc3001d80eeb7df7e79a5746553f991b770bfcff9410a886ac228efd00\",\"task_context\":{\"a\\u00e9\":1,\"injected\":1,\"z\":\"\\u2028 line sep\",\"\\u30bf\\u30b9\\u30af\":\"r\\u00e9sum\\u00e9 \\ud83d\\ude00\"},\"thought\":\"caf\\u00e9 \\u2014 \\u65e5\\u672c\\u8a9e \\ud83e\\uddea \\\"quoted\\\" \\\\ back\\tTab\\nNL\",\"timestamp\":1700000002.0}"
+    },
+    {
+     "what": "signature last hex digit changed",
+     "wire": "{\"last_vitals\":{\"category\":\"creative\",\"confidence\":0.5,\"gate\":\"pass\",\"mood\":\"\\u00fcber\",\"trust\":0.5},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":\"\\u53d7\\u4fe1\\u8005\",\"sender_id\":\"agent-\\u00e9\",\"signature\":\"71eb8dcf3623ad2a9d996456a4659d18f570bfdb5e0cb2cf7e146d24ce072b1844277dfc3001d80eeb7df7e79a5746553f991b770bfcff9410a886ac228efd01\",\"task_context\":{\"a\\u00e9\":1,\"z\":\"\\u2028 line sep\",\"\\u30bf\\u30b9\\u30af\":\"r\\u00e9sum\\u00e9 \\ud83d\\ude00\"},\"thought\":\"caf\\u00e9 \\u2014 \\u65e5\\u672c\\u8a9e \\ud83e\\uddea \\\"quoted\\\" \\\\ back\\tTab\\nNL\",\"timestamp\":1700000002.0}"
+    },
+    {
+     "what": "timestamp + 1",
+     "wire": "{\"last_vitals\":{\"category\":\"creative\",\"confidence\":0.5,\"gate\":\"pass\",\"mood\":\"\\u00fcber\",\"trust\":0.5},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":\"\\u53d7\\u4fe1\\u8005\",\"sender_id\":\"agent-\\u00e9\",\"signature\":\"71eb8dcf3623ad2a9d996456a4659d18f570bfdb5e0cb2cf7e146d24ce072b1844277dfc3001d80eeb7df7e79a5746553f991b770bfcff9410a886ac228efd00\",\"task_context\":{\"a\\u00e9\":1,\"z\":\"\\u2028 line sep\",\"\\u30bf\\u30b9\\u30af\":\"r\\u00e9sum\\u00e9 \\ud83d\\ude00\"},\"thought\":\"caf\\u00e9 \\u2014 \\u65e5\\u672c\\u8a9e \\ud83e\\uddea \\\"quoted\\\" \\\\ back\\tTab\\nNL\",\"timestamp\":1700000003.0}"
+    }
+   ],
+   "validate_ok": true,
+   "wire": "{\"last_vitals\":{\"category\":\"creative\",\"confidence\":0.5,\"gate\":\"pass\",\"mood\":\"\\u00fcber\",\"trust\":0.5},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":\"\\u53d7\\u4fe1\\u8005\",\"sender_id\":\"agent-\\u00e9\",\"signature\":\"71eb8dcf3623ad2a9d996456a4659d18f570bfdb5e0cb2cf7e146d24ce072b1844277dfc3001d80eeb7df7e79a5746553f991b770bfcff9410a886ac228efd00\",\"task_context\":{\"a\\u00e9\":1,\"z\":\"\\u2028 line sep\",\"\\u30bf\\u30b9\\u30af\":\"r\\u00e9sum\\u00e9 \\ud83d\\ude00\"},\"thought\":\"caf\\u00e9 \\u2014 \\u65e5\\u672c\\u8a9e \\ud83e\\uddea \\\"quoted\\\" \\\\ back\\tTab\\nNL\",\"timestamp\":1700000002.0}"
+  },
+  {
+   "canonical_bytes_hex": "7b226c6173745f766974616c73223a7b2263617465676f7279223a22726561736f6e696e67222c22636f6e666964656e6365223a31652d30372c2267617465223a226661696c222c227472757374223a302e307d2c2270726f746f636f6c223a2273747978782d68616e646f66662f31222c2272656365697665725f6964223a6e756c6c2c2273656e6465725f6964223a226167656e742d6e222c227461736b5f636f6e74657874223a7b22626967223a31652b31362c2268756765223a31652b32322c22693633223a393232333337323033363835343737353830382c22696e74223a372c226c697374223a5b312c322e302c332e352c747275652c66616c73652c6e756c6c2c2273225d2c226e6567223a2d31322e352c226e65677a65726f223a2d302e302c226e6573746564223a7b2261223a302c2262223a7b2261223a5b5d2c2263223a7b7d7d7d2c226f6e65223a312e302c2274656e7468223a302e312c2274696e79223a31652d30377d2c2274696d657374616d70223a313730303030303030332e32352c227472757374223a312e307d",
+   "canonical_bytes_utf8": "{\"last_vitals\":{\"category\":\"reasoning\",\"confidence\":1e-07,\"gate\":\"fail\",\"trust\":0.0},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-n\",\"task_context\":{\"big\":1e+16,\"huge\":1e+22,\"i63\":9223372036854775808,\"int\":7,\"list\":[1,2.0,3.5,true,false,null,\"s\"],\"neg\":-12.5,\"negzero\":-0.0,\"nested\":{\"a\":0,\"b\":{\"a\":[],\"c\":{}}},\"one\":1.0,\"tenth\":0.1,\"tiny\":1e-07},\"timestamp\":1700000003.25,\"trust\":1.0}",
+   "name": "number-spellings",
+   "reserialized": "{\"last_vitals\":{\"category\":\"reasoning\",\"confidence\":1e-07,\"gate\":\"fail\",\"trust\":0.0},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-n\",\"signature\":\"ee198565bc678863d9227c414c11af5ea9ca0c1adff965efc5e976f71f5ce84c6f814af0e047b51bf44f04496438c34ca1067c1ee56bc87f352fd19a05c88600\",\"task_context\":{\"big\":1e+16,\"huge\":1e+22,\"i63\":9223372036854775808,\"int\":7,\"list\":[1,2.0,3.5,true,false,null,\"s\"],\"neg\":-12.5,\"negzero\":-0.0,\"nested\":{\"a\":0,\"b\":{\"a\":[],\"c\":{}}},\"one\":1.0,\"tenth\":0.1,\"tiny\":1e-07},\"timestamp\":1700000003.25,\"trust\":1.0}",
+   "signature": "ee198565bc678863d9227c414c11af5ea9ca0c1adff965efc5e976f71f5ce84c6f814af0e047b51bf44f04496438c34ca1067c1ee56bc87f352fd19a05c88600",
+   "tampered": [
+    {
+     "what": "sender_id changed",
+     "wire": "{\"last_vitals\":{\"category\":\"reasoning\",\"confidence\":1e-07,\"gate\":\"fail\",\"trust\":0.0},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-nx\",\"signature\":\"ee198565bc678863d9227c414c11af5ea9ca0c1adff965efc5e976f71f5ce84c6f814af0e047b51bf44f04496438c34ca1067c1ee56bc87f352fd19a05c88600\",\"task_context\":{\"big\":1e+16,\"huge\":1e+22,\"i63\":9223372036854775808,\"int\":7,\"list\":[1,2.0,3.5,true,false,null,\"s\"],\"neg\":-12.5,\"negzero\":-0.0,\"nested\":{\"a\":0,\"b\":{\"a\":[],\"c\":{}}},\"one\":1.0,\"tenth\":0.1,\"tiny\":1e-07},\"timestamp\":1700000003.25,\"trust\":1.0}"
+    },
+    {
+     "what": "task_context key added",
+     "wire": "{\"last_vitals\":{\"category\":\"reasoning\",\"confidence\":1e-07,\"gate\":\"fail\",\"trust\":0.0},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-n\",\"signature\":\"ee198565bc678863d9227c414c11af5ea9ca0c1adff965efc5e976f71f5ce84c6f814af0e047b51bf44f04496438c34ca1067c1ee56bc87f352fd19a05c88600\",\"task_context\":{\"big\":1e+16,\"huge\":1e+22,\"i63\":9223372036854775808,\"injected\":1,\"int\":7,\"list\":[1,2.0,3.5,true,false,null,\"s\"],\"neg\":-12.5,\"negzero\":-0.0,\"nested\":{\"a\":0,\"b\":{\"a\":[],\"c\":{}}},\"one\":1.0,\"tenth\":0.1,\"tiny\":1e-07},\"timestamp\":1700000003.25,\"trust\":1.0}"
+    },
+    {
+     "what": "signature last hex digit changed",
+     "wire": "{\"last_vitals\":{\"category\":\"reasoning\",\"confidence\":1e-07,\"gate\":\"fail\",\"trust\":0.0},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-n\",\"signature\":\"ee198565bc678863d9227c414c11af5ea9ca0c1adff965efc5e976f71f5ce84c6f814af0e047b51bf44f04496438c34ca1067c1ee56bc87f352fd19a05c88601\",\"task_context\":{\"big\":1e+16,\"huge\":1e+22,\"i63\":9223372036854775808,\"int\":7,\"list\":[1,2.0,3.5,true,false,null,\"s\"],\"neg\":-12.5,\"negzero\":-0.0,\"nested\":{\"a\":0,\"b\":{\"a\":[],\"c\":{}}},\"one\":1.0,\"tenth\":0.1,\"tiny\":1e-07},\"timestamp\":1700000003.25,\"trust\":1.0}"
+    },
+    {
+     "what": "timestamp + 1",
+     "wire": "{\"last_vitals\":{\"category\":\"reasoning\",\"confidence\":1e-07,\"gate\":\"fail\",\"trust\":0.0},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-n\",\"signature\":\"ee198565bc678863d9227c414c11af5ea9ca0c1adff965efc5e976f71f5ce84c6f814af0e047b51bf44f04496438c34ca1067c1ee56bc87f352fd19a05c88600\",\"task_context\":{\"big\":1e+16,\"huge\":1e+22,\"i63\":9223372036854775808,\"int\":7,\"list\":[1,2.0,3.5,true,false,null,\"s\"],\"neg\":-12.5,\"negzero\":-0.0,\"nested\":{\"a\":0,\"b\":{\"a\":[],\"c\":{}}},\"one\":1.0,\"tenth\":0.1,\"tiny\":1e-07},\"timestamp\":1700000004.25,\"trust\":1.0}"
+    }
+   ],
+   "validate_ok": true,
+   "wire": "{\"last_vitals\":{\"category\":\"reasoning\",\"confidence\":1e-07,\"gate\":\"fail\",\"trust\":0.0},\"protocol\":\"styxx-handoff/1\",\"receiver_id\":null,\"sender_id\":\"agent-n\",\"signature\":\"ee198565bc678863d9227c414c11af5ea9ca0c1adff965efc5e976f71f5ce84c6f814af0e047b51bf44f04496438c34ca1067c1ee56bc87f352fd19a05c88600\",\"task_context\":{\"big\":1e+16,\"huge\":1e+22,\"i63\":9223372036854775808,\"int\":7,\"list\":[1,2.0,3.5,true,false,null,\"s\"],\"neg\":-12.5,\"negzero\":-0.0,\"nested\":{\"a\":0,\"b\":{\"a\":[],\"c\":{}}},\"one\":1.0,\"tenth\":0.1,\"tiny\":1e-07},\"timestamp\":1700000003.25,\"trust\":1.0}"
+  },
+  {
+   "canonical_bytes_hex": "7b226c6173745f766974616c73223a7b2263617465676f7279223a227265667573616c222c22636f6e666964656e6365223a302e33332c2267617465223a2270656e64696e67222c227472757374223a302e397d2c2270726f746f636f6c223a2273747978782d68616e646f66662f312e35222c2272656365697665725f6964223a6e756c6c2c2273656e6465725f6964223a226167656e742d6d222c227461736b5f636f6e74657874223a7b7d2c2274696d657374616d70223a312e307d",
+   "canonical_bytes_utf8": "{\"last_vitals\":{\"category\":\"refusal\",\"confidence\":0.33,\"gate\":\"pending\",\"trust\":0.9},\"protocol\":\"styxx-handoff/1.5\",\"receiver_id\":null,\"sender_id\":\"agent-m\",\"task_context\":{},\"timestamp\":1.0}",
+   "name": "empty-context-minor-version",
+   "reserialized": "{\"last_vitals\":{\"category\":\"refusal\",\"confidence\":0.33,\"gate\":\"pending\",\"trust\":0.9},\"protocol\":\"styxx-handoff/1.5\",\"receiver_id\":null,\"sender_id\":\"agent-m\",\"signature\":\"fd39c0394e50c001abcad64543f1493ea1de6ef3cf26d193a348e5cab8465e1a10eb5ff1832ed4b2de01735a78f8943c7fa872d96f5fe3113ebde4b560bb5c00\",\"task_context\":{},\"timestamp\":1.0}",
+   "signature": "fd39c0394e50c001abcad64543f1493ea1de6ef3cf26d193a348e5cab8465e1a10eb5ff1832ed4b2de01735a78f8943c7fa872d96f5fe3113ebde4b560bb5c00",
+   "tampered": [
+    {
+     "what": "sender_id changed",
+     "wire": "{\"last_vitals\":{\"category\":\"refusal\",\"confidence\":0.33,\"gate\":\"pending\",\"trust\":0.9},\"protocol\":\"styxx-handoff/1.5\",\"receiver_id\":null,\"sender_id\":\"agent-mx\",\"signature\":\"fd39c0394e50c001abcad64543f1493ea1de6ef3cf26d193a348e5cab8465e1a10eb5ff1832ed4b2de01735a78f8943c7fa872d96f5fe3113ebde4b560bb5c00\",\"task_context\":{},\"timestamp\":1.0}"
+    },
+    {
+     "what": "task_context key added",
+     "wire": "{\"last_vitals\":{\"category\":\"refusal\",\"confidence\":0.33,\"gate\":\"pending\",\"trust\":0.9},\"protocol\":\"styxx-handoff/1.5\",\"receiver_id\":null,\"sender_id\":\"agent-m\",\"signature\":\"fd39c0394e50c001abcad64543f1493ea1de6ef3cf26d193a348e5cab8465e1a10eb5ff1832ed4b2de01735a78f8943c7fa872d96f5fe3113ebde4b560bb5c00\",\"task_context\":{\"injected\":1},\"timestamp\":1.0}"
+    },
+    {
+     "what": "signature last hex digit changed",
+     "wire": "{\"last_vitals\":{\"category\":\"refusal\",\"confidence\":0.33,\"gate\":\"pending\",\"trust\":0.9},\"protocol\":\"styxx-handoff/1.5\",\"receiver_id\":null,\"sender_id\":\"agent-m\",\"signature\":\"fd39c0394e50c001abcad64543f1493ea1de6ef3cf26d193a348e5cab8465e1a10eb5ff1832ed4b2de01735a78f8943c7fa872d96f5fe3113ebde4b560bb5c01\",\"task_context\":{},\"timestamp\":1.0}"
+    },
+    {
+     "what": "timestamp + 1",
+     "wire": "{\"last_vitals\":{\"category\":\"refusal\",\"confidence\":0.33,\"gate\":\"pending\",\"trust\":0.9},\"protocol\":\"styxx-handoff/1.5\",\"receiver_id\":null,\"sender_id\":\"agent-m\",\"signature\":\"fd39c0394e50c001abcad64543f1493ea1de6ef3cf26d193a348e5cab8465e1a10eb5ff1832ed4b2de01735a78f8943c7fa872d96f5fe3113ebde4b560bb5c00\",\"task_context\":{},\"timestamp\":2.0}"
+    }
+   ],
+   "validate_ok": true,
+   "wire": "{\"last_vitals\":{\"category\":\"refusal\",\"confidence\":0.33,\"gate\":\"pending\",\"trust\":0.9},\"protocol\":\"styxx-handoff/1.5\",\"receiver_id\":null,\"sender_id\":\"agent-m\",\"signature\":\"fd39c0394e50c001abcad64543f1493ea1de6ef3cf26d193a348e5cab8465e1a10eb5ff1832ed4b2de01735a78f8943c7fa872d96f5fe3113ebde4b560bb5c00\",\"task_context\":{},\"timestamp\":1.0}"
+  }
+ ],
+ "made_by": {
+  "module_git_blob": "e00cfdbe860f05ca7333e6ec3a79fbcad130af62",
+  "module_sha256": "e90566510cb2d310e15386bb5b1edf35885573f2dafa1e3a91b9896de0756ed4",
+  "repository_head": "b61a2420ffa3a973cc0d8f7fd688958b3f97c0e3",
+  "styxx_version": "8.0.3"
+ },
+ "test_key": {
+  "public_key_hex": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+  "seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "warning": "public test key, seed 00..1f; never use it"
+ },
+ "what": "styxx-handoff/1 Ed25519 envelopes exactly as styxx 8.0.3 makes and checks them"
+}

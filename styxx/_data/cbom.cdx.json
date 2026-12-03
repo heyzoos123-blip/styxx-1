@@ -441,7 +441,7 @@
    "properties": [
     {
      "name": "styxx:quantum",
-     "value": "weakened, not broken, along the hash path; trust rests on the Bitcoin chain the proof ends in"
+     "value": "weakened, not broken, along the hash path; trust rests on the chain the proof ends in"
     },
     {
      "name": "styxx:role",
@@ -455,17 +455,16 @@
    "type": "cryptographic-asset"
   },
   {
-   "bom-ref": "crypto/key/solana-creator",
+   "bom-ref": "crypto/key/clock-anchor-account",
    "cryptoProperties": {
     "assetType": "related-crypto-material",
     "relatedCryptoMaterialProperties": {
      "algorithmRef": "crypto/algorithm/ed25519",
      "format": "base58",
-     "type": "public-key",
-     "value": "74gZN4yQjGCMpHqmWWSEYkNKwrb1TUybXWhAD6vMoMQ2"
+     "type": "public-key"
     }
    },
-   "name": "Solana account of the styxx.clock anchors",
+   "name": "Account key read by styxx.clock",
    "properties": [
     {
      "name": "styxx:quantum",
@@ -473,7 +472,7 @@
     },
     {
      "name": "styxx:role",
-     "value": "the account whose memos styxx.clock reads through RPC servers; the package checks no Solana signature itself"
+     "value": "the account whose memos styxx.clock reads through RPC servers; the package checks no transaction signature itself"
     },
     {
      "name": "styxx:explained-in",
@@ -520,7 +519,7 @@
     "crypto/protocol/tls",
     "crypto/protocol/rfc3161",
     "crypto/protocol/opentimestamps",
-    "crypto/key/solana-creator",
+    "crypto/key/clock-anchor-account",
     "pkg:pypi/cryptography"
    ],
    "ref": "pkg:pypi/styxx"

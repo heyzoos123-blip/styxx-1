@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""scripts/cbom.py (prototype): write or check styxx/_data/cbom.cdx.json, the
+"""scripts/cbom.py: write or check styxx/_data/cbom.cdx.json, the
 CycloneDX 1.7 cryptographic bill of materials of the styxx package.
 
     python scripts/cbom.py --write     # regenerate the file
     python scripts/cbom.py --check     # exit 1 on drift, printing each problem
 
 Inputs: MECHANISMS below (reviewed like code) and a scan of styxx/**/*.py with
-Python's ast (nothing is imported except the constants module of the
-composite). The scan finds hashlib calls (hashlib.new with a literal name, or,
+Python's ast (nothing is imported). The scan finds hashlib calls (hashlib.new with a literal name, or,
 with a computed name, every hash-name literal in that file), cryptography
 imports, hmac and ssl imports, secrets and os.urandom, urlopen and
 HTTPSConnection, the string "openssl", and the declared literals.
@@ -17,8 +16,8 @@ claims; a mechanism the scan no longer finds; a committed file that differs
 from what --write produces. The file lists no files and no version, so a new
 file that uses SHA-256 changes nothing; a new kind of use does.
 
-Prototype flags for the design experiments: --root DIR, --overlay DIR (files
-under DIR/styxx replace or add to ROOT/styxx), --out PATH.
+Flags for tests: --root DIR, --overlay DIR (files under DIR/styxx replace or
+add to ROOT/styxx), --out PATH.
 """
 from __future__ import annotations
 
@@ -190,15 +189,14 @@ MECHANISMS = [
     dict(ref="crypto/protocol/opentimestamps", name="OpenTimestamps proofs",
          detect=[("hash-computed-name", "hashlib.new")],
          crypto={"assetType": "protocol", "protocolProperties": {"type": "other"}},
-         quantum="weakened, not broken, along the hash path; trust rests on the Bitcoin chain the proof ends in",
+         quantum="weakened, not broken, along the hash path; trust rests on the chain the proof ends in",
          role="time evidence for preregistrations"),
-    dict(ref="crypto/key/solana-creator", name="Solana account of the styxx.clock anchors",
+    dict(ref="crypto/key/clock-anchor-account", name="Account key read by styxx.clock",
          detect=[("literal", "74gZN4yQjGCMpHqmWWSEYkNKwrb1TUybXWhAD6vMoMQ2")],
          crypto={"assetType": "related-crypto-material", "relatedCryptoMaterialProperties": {
-             "type": "public-key", "algorithmRef": "crypto/algorithm/ed25519", "format": "base58",
-             "value": "74gZN4yQjGCMpHqmWWSEYkNKwrb1TUybXWhAD6vMoMQ2"}},
+             "type": "public-key", "algorithmRef": "crypto/algorithm/ed25519", "format": "base58"}},
          quantum="broken: the account address is an Ed25519 public key",
-         role="the account whose memos styxx.clock reads through RPC servers; the package checks no Solana signature itself"),
+         role="the account whose memos styxx.clock reads through RPC servers; the package checks no transaction signature itself"),
 ]
 
 

@@ -22,8 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   8.0.3 verify byte for byte. Readers running 8.0.3 ignore `sig`. The `signing` extra still asks for
   `cryptography>=41`; ML-DSA needs a build that has it (wheels from 48 on).
 - **Bill of materials.** `styxx/_data/cbom.cdx.json` (CycloneDX 1.7, 14 mechanisms) is written by
-  `scripts/cbom.py`; `tests/test_cbom.py` fails when the code uses a mechanism the script does not list, or
-  stops using one it lists, or when the file is stale. Human summary: `docs/security/post-quantum.md`.
+  `scripts/cbom.py`; `tests/test_cbom.py` fails when its scan finds a mechanism the script does not list, or
+  no longer finds one it lists, or when the file is stale. Human summary: `docs/security/post-quantum.md`.
 - **Not in this change.** Signing of seals, receipts, attestations or preregistrations; a key record format
   and key distribution; other suites (ML-DSA-87, SLH-DSA); a command-line interface. No version bump.
 - **Tests.** `tests/test_handoff_legacy_vectors.py`, `tests/test_jcs_strict.py`, `tests/test_composite_mldsa.py`,

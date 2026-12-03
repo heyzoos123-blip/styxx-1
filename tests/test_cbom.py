@@ -1,6 +1,6 @@
 """styxx/_data/cbom.cdx.json (CycloneDX 1.7) describes the code it ships with.
-Fails on a cryptographic mechanism the generator does not classify, on a
-listed mechanism the code no longer uses, and on a committed file that
+Fails when the generator's scan finds a mechanism it does not classify or
+no longer finds a listed one, and on a committed file that
 differs from what scripts/cbom.py --write produces. A new file that uses an
 already listed mechanism changes nothing. Standard library only."""
 from __future__ import annotations

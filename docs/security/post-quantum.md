@@ -3,10 +3,10 @@
 This page explains `styxx/_data/cbom.cdx.json`, the cryptographic bill of
 materials (CBOM) that ships in the styxx wheel. The bill is a CycloneDX 1.7
 file. `scripts/cbom.py` writes it from a table of mechanisms and a scan of the
-package's code, and `tests/test_cbom.py` fails when the code uses a mechanism
-the table does not list, when the table lists one the code no longer uses, or
-when the committed file is not what the script writes. A test also checks
-that this page names every component of the bill.
+package's code, and `tests/test_cbom.py` fails when its scan finds a
+mechanism the table does not list, when the table lists one the scan no
+longer finds, or when the committed file is not what the script writes. A
+test also checks that this page names every component of the bill.
 
 ## What changed
 
@@ -81,27 +81,25 @@ described in one of these terms:
 | Operating system random generator (os.urandom, secrets) | Keys, salts and nonces | Not affected |
 | TLS (HTTPS client) | Network fetches | Broken where the key exchange or the certificate signature is classical; Python, OpenSSL and the server choose these, not styxx |
 | RFC 3161 time-stamp tokens | Time evidence for preregistrations, through the `openssl` command-line tool | Broken where the authority signs with RSA or ECDSA: a token naming any time could be made |
-| OpenTimestamps proofs | Time evidence for preregistrations | Weakened, not broken, along the hash path; trust rests on the Bitcoin chain the proof ends in |
-| Solana account of the styxx.clock anchors | The account whose memos `styxx.clock` reads through RPC servers | Broken: the account address is an Ed25519 public key |
+| OpenTimestamps proofs | Time evidence for preregistrations | Weakened, not broken, along the hash path; trust rests on the chain the proof ends in |
+| Account key read by styxx.clock | The account whose memos `styxx.clock` reads through RPC servers | Broken: the account address is an Ed25519 public key |
 | cryptography | The optional package (extra `signing`) that runs ML-DSA-65 and Ed25519 | Not an algorithm; listed so that the bill names what the signatures run on |
 
 On SHA-256: Grover's algorithm cuts a preimage search to about 2^128 quantum
 operations, and the best known quantum collision search to about 2^85, and
 the latter assumes a very large quantum memory. Neither is near practical.
-The collision bound matters only where the party that chose the hashed bytes
-is the party the hash is meant to bind.
 
 ## Why this suite
 
 - RFC 10073 section 10.4 recommends `id-MLDSA65-Ed25519-SHA512` for
-  applications that need the signature primitive to be strongly unforgeable.
+  applications that need the signature primitive to be strongly unforgeable
+  (section 9.2.2 qualifies this against a quantum adversary; see Limits).
   Ed25519 signing is deterministic and needs no per-signature random number.
 - ML-DSA-65 meets NIST security category 3. ML-DSA-87 with Ed448 would add
-  665 bytes to the public key, 1,368 bytes to every signature, and about 1.6
-  times the verification time on the machine where this was measured. This choice assumes that envelopes are
-  checked when they arrive, not kept for years as evidence; if you keep them
-  as evidence, plan to re-sign or time-stamp them under stronger algorithms
-  before these weaken.
+  665 bytes to the public key and 1,368 bytes to every signature. This choice
+  assumes that envelopes are checked when they arrive, not kept for years as
+  evidence; if you keep them as evidence, plan to re-sign or time-stamp them
+  under stronger algorithms before these weaken.
 - RFC 10073 is written for X.509 certificates. styxx uses its algorithm
   (sections 2 to 4) unchanged, checks it against the RFC's Appendix E test
   vector, and borrows its SubjectPublicKeyInfo encoding only to define the key
@@ -139,12 +137,13 @@ says hybrids are "typically expected to be temporary measures that lead to a
 second transition to cryptographic tools that use only PQC algorithms"; this
 suite is such a hybrid, and that later step is not part of this release.
 
-A customer bound by CNSA 2.0 will ask for ML-DSA-87, for SHA-384 or SHA-512
-throughout, for a FIPS 140-3 validated cryptographic module, and
-for signing keys held in hardware that does not export them. styxx offers
-none of these today: the suite pairs ML-DSA-65 with Ed25519, the key
-identifier uses SHA-256, the code runs on whichever `cryptography` build is
-installed, and a private key is 64 bytes that your own code holds.
+CNSA 2.0 names ML-DSA-87 for signatures and SHA-384 or SHA-512 for hashing;
+a customer bound by it is also likely to ask for a FIPS 140-3 validated
+cryptographic module and for signing keys held in hardware that does not
+export them. styxx offers none of these today: the suite pairs ML-DSA-65
+with Ed25519, the key identifier uses SHA-256, the code runs on whichever
+`cryptography` build is installed, and a private key is 64 bytes that your
+own code holds.
 
 ## Limits
 
@@ -176,4 +175,5 @@ installed, and a private key is 64 bytes that your own code holds.
 - RFC 8032, Edwards-Curve Digital Signature Algorithm (EdDSA).
 - RFC 8785, JSON Canonicalization Scheme (JCS); RFC 7493, The I-JSON Message Format.
 - NIST IR 8547, Transition to Post-Quantum Cryptography Standards, October 2026, https://doi.org/10.6028/NIST.IR.8547.
+- NSA, "Announcing the Commercial National Security Algorithm Suite 2.0", CSA PP-22-1338, updated May 2025.
 - CycloneDX 1.7 specification (released 21 October 2025).

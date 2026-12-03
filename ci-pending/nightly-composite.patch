@@ -1,0 +1,19 @@
+--- a/.github/workflows/nightly-heavy.yml
++++ b/.github/workflows/nightly-heavy.yml
+@@ -97,6 +97,8 @@
+             tests/test_divergence.py \
+             tests/test_mind.py \
+             tests/test_handoff_protocol.py \
++            tests/test_handoff_composite.py \
++            tests/test_composite_mldsa.py \
+             -rs --tb=short --junitxml=auc-report.xml
+ 
+       - name: Guard — no test skipped for a MISSING dependency
+@@ -151,6 +153,6 @@
+             echo "An AUC-backing instrument test was skipped for a missing dependency, failed its calibration assertion, or errored. Reproduce locally:" >> "$GITHUB_STEP_SUMMARY"
+             echo '```' >> "$GITHUB_STEP_SUMMARY"
+             echo 'pip install -e ".[test,nli,coherence,signing]"' >> "$GITHUB_STEP_SUMMARY"
+-            echo 'pytest tests/test_styxx_deception_score_core.py tests/test_semantic_subjectivity.py tests/test_coherence_locked_scorer_parity.py tests/test_preflight_needs_revision_gate.py tests/test_probe.py tests/test_divergence.py tests/test_mind.py tests/test_handoff_protocol.py -rs' >> "$GITHUB_STEP_SUMMARY"
++            echo 'pytest tests/test_styxx_deception_score_core.py tests/test_semantic_subjectivity.py tests/test_coherence_locked_scorer_parity.py tests/test_preflight_needs_revision_gate.py tests/test_probe.py tests/test_divergence.py tests/test_mind.py tests/test_handoff_protocol.py tests/test_handoff_composite.py tests/test_composite_mldsa.py -rs' >> "$GITHUB_STEP_SUMMARY"
+             echo '```' >> "$GITHUB_STEP_SUMMARY"
+           fi

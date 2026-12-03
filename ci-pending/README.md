@@ -71,3 +71,15 @@ than before the upload — and it is **not** a substitute for landing that patch
 The job-graph changes: gating publish on a test job, the diffgate PR path, the nightly-heavy PR
 path, and the telescope skip ordering. None of those can be expressed outside `.github/workflows/`,
 and no test can stand in for them.
+
+## `nightly-composite.patch`: a plain diff, parked by decision
+
+`nightly-heavy.yml` only. Adds `tests/test_handoff_composite.py` and `tests/test_composite_mldsa.py`
+to the fixed file list of the nightly job that installs the `signing` extra, and to the reproduce
+line it prints, so the composite-signature tests run where ML-DSA is installed and their skip text
+("could not import ML-DSA") trips the job's missing-dependency guard. The three composite tests in
+`tests/test_handoff_protocol.py` already run there; this widens coverage to the two test files of
+the same feature. Unlike the three files above, it is a plain diff, not a `git am` mail, so
+`git am ci-pending/*.patch` would stop at it: land the three mails with `git am` by name, and this
+one with `git apply ci-pending/nightly-composite.patch`. `git apply --check` passed on this branch
+on 2026-12-03.

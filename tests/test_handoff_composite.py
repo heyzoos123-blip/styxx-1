@@ -86,10 +86,10 @@ STRUCTURAL = [
     ("extra member in sig", lambda w: edit(w, lambda o: o["sig"].update(x="1")), "invalid/sig-malformed"),
     ("sig not an object", lambda w: edit(w, lambda o: o.update(sig="x")), "invalid/sig-malformed"),
     ("protocol major 2", lambda w: edit(w, lambda o: o.update(protocol="styxx-handoff/2")), "invalid/protocol-mismatch"),
-    ("timestamp a string", lambda w: edit(w, lambda o: o.update(timestamp="1")), "invalid/envelope-malformed"),
+    ("timestamp a string", lambda w: edit(w, lambda o: o.update(timestamp="t")), "invalid/envelope-malformed"),
     ("sender_id missing", lambda w: edit(w, lambda o: o.pop("sender_id")), "invalid/envelope-malformed"),
     ("vitals confidence a bool", lambda w: edit(w, lambda o: o["last_vitals"].update(confidence=True)), "invalid/envelope-malformed"),
-    ("duplicate name via escape", lambda w: w.replace('"sender_id":"agent-a"', '"sender_id":"agent-a","sender\\u005fid":"x"'), "invalid/wire-duplicate-name"),
+    ("duplicate name via escape", lambda w: w.replace('"task":"t"', '"task":"t","t\\u0061sk":"x"'), "invalid/wire-duplicate-name"),
     ("integer 2**53+1", lambda w: w.replace('"task":"t"', '"task":9007199254740993'), "invalid/wire-not-i-json"),
     ("lone surrogate", lambda w: w.replace('"task":"t"', '"task":"\\udc00"'), "invalid/wire-not-i-json"),
     ("noncharacter", lambda w: w.replace('"task":"t"', '"task":"\\uffff"'), "invalid/wire-not-i-json"),
@@ -110,7 +110,7 @@ def test_structural_any_library(name, make, want):
 
 def test_key_and_sender_any_library():
     assert got(MIN, pk=PK[:-1]) == "invalid/key-malformed"
-    assert got(MIN, pk=PK[:1952] + b"\x01" + bytes(31)) == "invalid/key-malformed"
+    assert got(MIN, pk=PK[:1952] + bytes.fromhex("ec" + "ff" * 30 + "7f")) == "invalid/key-malformed"   # order 2
     assert got(MIN, pk="x" * 1984) == "invalid/key-malformed"
     assert got(MIN, sender="agent-b") == "invalid/sender-mismatch"
     assert got(ProtocolEnvelope(sender_id="a")) == "invalid/wire-type"
